@@ -1,7 +1,11 @@
-name = "boardwalk-clay"
-compatibility_date = "2026-12-06"
+name = "boardwalk-clay-api"
 
-pages_build_output_dir = "./public"
+main = "worker.js"
+
+compatibility_date = "2026-12-06"
+compatibility_flags = ["nodejs_compat"]
+
+workers_dev = true
 
 [[d1_databases]]
 binding = "db_boardwalk"
@@ -10,4 +14,11 @@ database_id = "339b48a7-cc43-4e0f-a117-d2977b26f4b3"
 
 [vars]
 APP_NAME = "Boardwalk Clay"
-APP_VERSION = "1.0.0"
+
+CHAT_ENABLED = "true"
+RADIO_ENABLED = "true"
+TICKETS_ENABLED = "true"
+COACHING_ENABLED = "true"
+
+[observability.logs]
+enabled = true
