@@ -1,7 +1,25 @@
 [
   {
-    "id": "fb-video-1",
-    "title": "Boardwalk Clay Performance",
+    "id": "yt-001",
+    "title": "Viral Longboard Performance",
+    "platform": "youtube",
+    "featured": true,
+    "category": "performance",
+
+    "url": "https://youtube.com/shorts/ZOVNYSe2lHs",
+
+    "embed": "https://www.youtube.com/embed/ZOVNYSe2lHs",
+
+    "height": 540,
+
+    "description": "Featured Boardwalk Clay YouTube Short",
+
+    "created_at": "2026-12-06"
+  },
+
+  {
+    "id": "fb-001",
+    "title": "Facebook Featured Performance",
     "platform": "facebook",
     "featured": true,
     "category": "performance",
@@ -10,10 +28,27 @@
 
     "embed": "https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fclayvonte.broach.2025%2Fposts%2Fpfbid0yMzjEBns9SC2kcyfJchRcWKyJusSQm1gWZaury5fcyCA9MYowtxHgGanRfTQBH82l&show_text=true&width=500",
 
-    "width": 500,
     "height": 1036,
 
-    "description": "Featured Facebook performance from Boardwalk Clay",
+    "description": "Featured Facebook performance",
+
+    "created_at": "2026-12-06"
+  },
+
+  {
+    "id": "ig-001",
+    "title": "Instagram Reel",
+    "platform": "instagram",
+    "featured": true,
+    "category": "performance",
+
+    "url": "https://www.instagram.com/reel/CzNLtFJAa4z/",
+
+    "embed": "https://www.instagram.com/reel/CzNLtFJAa4z/embed",
+
+    "height": 700,
+
+    "description": "Featured Instagram Reel",
 
     "created_at": "2026-12-06"
   }
