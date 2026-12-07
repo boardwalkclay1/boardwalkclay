@@ -2,7 +2,7 @@ name = "boardwalk-clay"
 
 compatibility_date = "2026-12-06"
 
-pages_build_output_dir = "/public"
+pages_build_output_dir = "./public"
 
 [[d1_databases]]
 binding = "db_boardwalk"
