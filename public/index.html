@@ -14,6 +14,8 @@
 <meta property="og:type" content="website">
 <meta property="og:image" content="/img/social-preview.jpg">
 
+<link rel="manifest" href="/manifest.json">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
@@ -25,13 +27,32 @@
 
 <body>
 
+<nav class="navbar">
+
+    <div class="logo">
+        BOARDWALK CLAY
+    </div>
+
+    <div class="nav-links">
+
+        <a href="#bet">BET</a>
+        <a href="#videos">Videos</a>
+        <a href="#radio">Radio</a>
+        <a href="#events">Events</a>
+        <a href="#coaching">Coaching</a>
+        <a href="/dashboard.html">Dashboard</a>
+
+    </div>
+
+</nav>
+
 <header class="hero">
 
     <div class="hero-overlay">
 
-        <p class="hero-tag">
+        <span class="hero-tag">
             Viral Longboard Dancer
-        </p>
+        </span>
 
         <h1>
             BOARDWALK CLAY
@@ -39,10 +60,11 @@
 
         <p class="hero-description">
 
-            Professional longboard dancer, performer, coach and creator.
+            Professional longboard dancer, performer,
+            coach and creator.
 
-            Experience viral performances, exclusive events,
-            private coaching, community interaction and
+            Experience viral performances, live events,
+            coaching, community interaction and
             Boardwalk Radio Waves.
 
         </p>
@@ -81,8 +103,9 @@
 
         <p>
 
-            One of the viral videos that introduced
-            Boardwalk Clay to millions of viewers online.
+            One of the viral videos that helped
+            introduce Boardwalk Clay to millions of
+            viewers around the world.
 
         </p>
 
@@ -91,9 +114,9 @@
     <div class="viral-video">
 
         <iframe
-            src="YOUR_BET_FACEBOOK_EMBED"
+            src="https://www.facebook.com/plugins/post.php?href=https%3A%2F%2Fwww.facebook.com%2Fclayvonte.broach.2025%2Fposts%2Fpfbid0yMzjEBns9SC2kcyfJchRcWKyJusSQm1gWZaury5fcyCA9MYowtxHgGanRfTQBH82l&show_text=true&width=500"
             width="100%"
-            height="900"
+            height="950"
             style="border:none;overflow:hidden"
             scrolling="no"
             frameborder="0"
@@ -109,27 +132,30 @@
 
     <div class="story-inner">
 
+        <span class="section-badge">
+            THE STORY
+        </span>
+
         <h2>
             Ride The Wave
         </h2>
 
         <p>
 
-            Inspired by the movement of ocean waves,
-            longboard dancing became more than a hobby.
+            Inspired by ocean waves, music,
+            flow and creativity.
 
-            Through viral videos, performances,
-            creativity and community,
-            Boardwalk Clay developed a unique style
-            recognized around the world.
+            Boardwalk Clay became known online through
+            viral longboard dancing videos and continues
+            to inspire riders and creators across the world.
 
         </p>
 
         <p>
 
-            This platform brings together the videos,
-            performances, coaching and music that
-            continue that journey.
+            This platform combines performances,
+            coaching, community and music into
+            one experience.
 
         </p>
 
@@ -146,15 +172,19 @@
         </span>
 
         <h2>
-            Video Library
+            Performance Library
         </h2>
 
+        <p>
+
+            Viral videos, featured performances,
+            reels, shorts and future premium content.
+
+        </p>
+
     </div>
 
-    <div
-        id="video-wall"
-        class="video-wall">
-    </div>
+    <div id="video-wall" class="video-wall"></div>
 
 </section>
 
@@ -167,32 +197,24 @@
         </span>
 
         <h2>
-
-            Ride The Wave.
-            Feel The Flow.
-
+            Ride The Wave. Feel The Flow.
         </h2>
 
         <p>
 
-            Inspired by ocean waves and longboard flow.
+            Inspired by ocean waves,
+            longboard dancing and great music.
 
             No genre limits.
-            No boundaries.
-
-            Just great music.
+            Just music that moves people.
 
         </p>
 
-        <audio
-            id="radio-player"
-            controls>
+        <div class="radio-player">
 
-            <source
-                src="YOUR_LIVE365_STREAM_URL"
-                type="audio/mpeg">
+            <!-- LIVE365 PLAYER GOES HERE -->
 
-        </audio>
+        </div>
 
     </div>
 
@@ -222,15 +244,14 @@
 
             <p>
 
-                Live performance,
-                audience interaction
-                and exclusive access.
+                Access exclusive performances,
+                live interaction and community chat.
 
             </p>
 
             <a
-                href="YOUR_PAYHIP_TICKETS"
-                class="btn btn-primary">
+                class="btn btn-primary"
+                href="YOUR_PAYHIP_TICKET_LINK">
 
                 Purchase Tickets
 
@@ -246,18 +267,16 @@
 
             <p>
 
-                Learn flow,
-                style,
-                footwork,
-                transitions and performance skills.
+                Learn flow, style, transitions,
+                footwork and performance techniques.
 
             </p>
 
             <a
-                href="YOUR_PAYHIP_WORKSHOP"
-                class="btn btn-primary">
+                class="btn btn-primary"
+                href="YOUR_PAYHIP_WORKSHOP_LINK">
 
-                Reserve Your Spot
+                Reserve A Spot
 
             </a>
 
@@ -291,8 +310,8 @@
 
             <p>
 
-                Build confidence,
-                balance and flow.
+                Build confidence, balance
+                and flow fundamentals.
 
             </p>
 
@@ -307,7 +326,7 @@
             <p>
 
                 Improve transitions,
-                style and movement.
+                footwork and creativity.
 
             </p>
 
@@ -324,7 +343,7 @@
                 Private mentoring,
                 video reviews,
                 advanced training
-                and performance preparation.
+                and performance development.
 
             </p>
 
@@ -359,7 +378,7 @@
             <p>
 
                 Follow performances,
-                events and coaching.
+                coaching and future releases.
 
             </p>
 
@@ -368,13 +387,13 @@
         <div class="card">
 
             <h3>
-                Dashboard
+                Member Dashboard
             </h3>
 
             <p>
 
-                Access members-only content,
-                tickets and updates.
+                Manage tickets,
+                coaching and community access.
 
             </p>
 
@@ -383,14 +402,13 @@
         <div class="card">
 
             <h3>
-                Stay Connected
+                Performance Chat
             </h3>
 
             <p>
 
-                Follow every ride,
-                release,
-                livestream and challenge.
+                Connect live with riders,
+                listeners and supporters.
 
             </p>
 
@@ -403,7 +421,7 @@
 <footer>
 
     <h3>
-        Boardwalk Clay
+        BOARDWALK CLAY
     </h3>
 
     <p>
@@ -411,6 +429,8 @@
     </p>
 
 </footer>
+
+<script async src="https://www.instagram.com/embed.js"></script>
 
 <script src="/js/api.js"></script>
 <script src="/js/account.js"></script>
