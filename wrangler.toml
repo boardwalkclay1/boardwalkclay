@@ -1,9 +1,7 @@
 name = "boardwalk-clay"
-main = "worker/worker.js"
 compatibility_date = "2026-12-06"
 
-[assets]
-directory = "./"
+pages_build_output_dir = "./public"
 
 [[d1_databases]]
 binding = "db_boardwalk"
@@ -12,3 +10,4 @@ database_id = "339b48a7-cc43-4e0f-a117-d2977b26f4b3"
 
 [vars]
 APP_NAME = "Boardwalk Clay"
+APP_VERSION = "1.0.0"
