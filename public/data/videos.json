@@ -1,28 +1,39 @@
 [
   {
     "id": "yt-001",
-    "title": "Viral Longboard Performance",
     "platform": "youtube",
     "featured": true,
+    "public": true,
+    "premium": false,
+    "event_only": false,
     "category": "performance",
 
-    "url": "https://youtube.com/shorts/ZOVNYSe2lHs",
+    "title": "Viral Longboard Performance",
 
+    "thumbnail": "/img/videos/yt-001.jpg",
+
+    "url": "https://youtube.com/shorts/ZOVNYSe2lHs",
     "embed": "https://www.youtube.com/embed/ZOVNYSe2lHs",
 
     "height": 540,
 
-    "description": "Featured Boardwalk Clay YouTube Short",
+    "description": "Featured Boardwalk Clay YouTube performance",
 
     "created_at": "2026-12-06"
   },
 
   {
     "id": "fb-001",
-    "title": "Facebook Featured Performance",
     "platform": "facebook",
     "featured": true,
+    "public": true,
+    "premium": false,
+    "event_only": false,
     "category": "performance",
+
+    "title": "Facebook Performance",
+
+    "thumbnail": "/img/videos/fb-001.jpg",
 
     "url": "https://www.facebook.com/clayvonte.broach.2025/posts/pfbid0yMzjEBns9SC2kcyfJchRcWKyJusSQm1gWZaury5fcyCA9MYowtxHgGanRfTQBH82l",
 
@@ -37,10 +48,16 @@
 
   {
     "id": "ig-001",
-    "title": "Instagram Reel",
     "platform": "instagram",
     "featured": true,
+    "public": true,
+    "premium": false,
+    "event_only": false,
     "category": "performance",
+
+    "title": "Instagram Reel",
+
+    "thumbnail": "/img/videos/ig-001.jpg",
 
     "url": "https://www.instagram.com/reel/CzNLtFJAa4z/",
 
@@ -48,7 +65,55 @@
 
     "height": 700,
 
-    "description": "Featured Instagram Reel",
+    "description": "Boardwalk Clay Instagram Reel",
+
+    "created_at": "2026-12-06"
+  },
+
+  {
+    "id": "ig-002",
+    "platform": "instagram",
+    "featured": true,
+    "public": true,
+    "premium": false,
+    "event_only": false,
+    "category": "performance",
+
+    "title": "Instagram Performance Reel",
+
+    "thumbnail": "/img/videos/ig-002.jpg",
+
+    "url": "https://www.instagram.com/reel/C1S1-YSAl4v/",
+
+    "embed": "https://www.instagram.com/reel/C1S1-YSAl4v/embed",
+
+    "height": 700,
+
+    "description": "Boardwalk Clay Performance Reel",
+
+    "created_at": "2026-12-06"
+  },
+
+  {
+    "id": "ig-003",
+    "platform": "instagram",
+    "featured": true,
+    "public": true,
+    "premium": false,
+    "event_only": false,
+    "category": "performance",
+
+    "title": "Flow Session Reel",
+
+    "thumbnail": "/img/videos/ig-003.jpg",
+
+    "url": "https://www.instagram.com/reel/CoTgB3QORu2/",
+
+    "embed": "https://www.instagram.com/reel/CoTgB3QORu2/embed",
+
+    "height": 700,
+
+    "description": "Boardwalk Clay Longboard Flow Session",
 
     "created_at": "2026-12-06"
   }
