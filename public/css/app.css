@@ -9,7 +9,6 @@
     --black:#030507;
     --dark:#08111a;
     --dark-card:#0d1825;
-    --dark-soft:#132131;
 
     --border:rgba(116,223,255,.15);
 
@@ -67,21 +66,6 @@ img{
     max-width:100%;
 }
 
-.hero-logo{
-
-    width:240px;
-
-    max-width:80%;
-
-    margin:0 auto 30px;
-
-    filter:
-        drop-shadow(
-            0 0 30px rgba(116,223,255,.35)
-        );
-
-}
-
 .script{
     font-family:'Allura',cursive;
     color:var(--ice-light);
@@ -109,10 +93,10 @@ img{
 
     padding:20px 40px;
 
-    backdrop-filter:blur(20px);
-
     background:
-        rgba(3,5,7,.65);
+        rgba(3,5,7,.75);
+
+    backdrop-filter:blur(20px);
 
     border-bottom:
         1px solid var(--border);
@@ -120,12 +104,20 @@ img{
 }
 
 .logo{
+    display:flex;
+    align-items:center;
+}
 
-    color:var(--ice);
+.nav-logo{
 
-    font-weight:800;
+    height:75px;
 
-    letter-spacing:2px;
+    width:auto;
+
+    filter:
+        drop-shadow(
+            0 0 20px rgba(116,223,255,.35)
+        );
 
 }
 
@@ -164,12 +156,12 @@ section{
     background:
         linear-gradient(
             rgba(0,0,0,.55),
-            rgba(0,0,0,.85)
+            rgba(0,0,0,.88)
         ),
         url('/img/Atlanta BeltLine Boardwalk Playground.png');
 
-    background-position:center;
     background-size:cover;
+    background-position:center;
 
     display:flex;
     align-items:center;
@@ -210,9 +202,24 @@ section{
 
 }
 
+.hero-logo{
+
+    width:420px;
+
+    max-width:90%;
+
+    margin:0 auto 25px;
+
+    filter:
+        drop-shadow(
+            0 0 40px rgba(116,223,255,.35)
+        );
+
+}
+
 .hero-tag{
 
-    font-size:.95rem;
+    font-size:.9rem;
 
     letter-spacing:5px;
 
@@ -226,13 +233,13 @@ section{
 
 .hero h1{
 
-    font-size:clamp(4rem,10vw,8rem);
-
-    line-height:.9;
-
-    margin-bottom:30px;
+    font-size:clamp(3rem,8vw,6rem);
 
     font-weight:900;
+
+    line-height:1;
+
+    margin-bottom:25px;
 
     background:var(--gradient);
 
@@ -249,9 +256,9 @@ section{
 
     color:var(--text-soft);
 
-    line-height:1.8;
-
     font-size:1.25rem;
+
+    line-height:1.9;
 
 }
 
@@ -275,11 +282,11 @@ section{
 
     border-radius:999px;
 
+    font-family:'Outfit',sans-serif;
+
     font-weight:700;
 
     transition:.3s ease;
-
-    font-family:'Outfit',sans-serif;
 
 }
 
@@ -287,7 +294,7 @@ section{
 
     background:var(--gradient);
 
-    color:black;
+    color:#000;
 
 }
 
@@ -332,11 +339,10 @@ section{
 
 .section-header h2{
 
-    margin-top:15px;
-
-    margin-bottom:15px;
-
     font-size:clamp(2rem,5vw,4rem);
+
+    margin-top:10px;
+    margin-bottom:15px;
 
 }
 
@@ -350,7 +356,7 @@ section{
 
 .viral-section{
 
-    max-width:1600px;
+    max-width:1500px;
 
     margin:auto;
 
@@ -370,13 +376,13 @@ section{
 
     max-width:100%;
 
-    height:476px;
+    height:500px;
 
     border-radius:24px;
 
-    background:#000;
-
     border:1px solid var(--border);
+
+    background:#000;
 
     box-shadow:var(--shadow);
 
@@ -397,9 +403,28 @@ section{
 
     max-width:1000px;
 
+    margin:auto;
+
     text-align:center;
 
-    margin:auto;
+}
+
+.profile-image{
+
+    width:320px;
+
+    height:320px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    margin:35px auto;
+
+    border:4px solid rgba(116,223,255,.25);
+
+    box-shadow:
+        0 0 40px rgba(67,212,255,.25);
 
 }
 
@@ -407,7 +432,7 @@ section{
 
     font-size:4rem;
 
-    margin-bottom:25px;
+    margin-bottom:20px;
 
 }
 
@@ -424,8 +449,6 @@ section{
 }
 
 .video-wall{
-
-    width:100%;
 
     max-width:1500px;
 
@@ -447,7 +470,7 @@ section{
 
     background:var(--dark-card);
 
-    border-radius:28px;
+    border-radius:24px;
 
     overflow:hidden;
 
@@ -481,12 +504,6 @@ section{
 
 }
 
-.video-info h3{
-
-    margin-bottom:10px;
-
-}
-
 .video-info p{
 
     color:var(--text-soft);
@@ -497,14 +514,14 @@ section{
 
     background:
         linear-gradient(
-            rgba(0,0,0,.70),
-            rgba(0,0,0,.85)
+            rgba(0,0,0,.75),
+            rgba(0,0,0,.90)
         ),
         url('/img/Urban Playground Boardwalk Splash.png');
 
-    background-position:center;
-
     background-size:cover;
+
+    background-position:center;
 
 }
 
@@ -522,15 +539,13 @@ section{
 
     font-size:clamp(3rem,6vw,5rem);
 
-    margin-top:15px;
-
-    margin-bottom:20px;
+    margin:15px 0 20px;
 
 }
 
 .radio-content p{
 
-    max-width:800px;
+    max-width:850px;
 
     margin:auto;
 
@@ -595,9 +610,9 @@ section{
 
 .card h3{
 
-    margin-bottom:15px;
-
     color:var(--ice-light);
+
+    margin-bottom:15px;
 
 }
 
@@ -634,7 +649,27 @@ footer{
 
     text-align:center;
 
-    border-top:1px solid var(--border);
+    border-top:
+        1px solid var(--border);
+
+}
+
+.footer-profile{
+
+    width:180px;
+
+    height:180px;
+
+    margin:0 auto 25px;
+
+    border-radius:50%;
+
+    object-fit:cover;
+
+    border:4px solid rgba(116,223,255,.25);
+
+    box-shadow:
+        0 0 40px rgba(67,212,255,.25);
 
 }
 
@@ -651,12 +686,6 @@ footer h3{
 footer p{
 
     color:var(--text-soft);
-
-}
-
-iframe{
-
-    display:block;
 
 }
 
@@ -679,7 +708,9 @@ iframe{
 
         flex-direction:column;
 
-        gap:15px;
+        gap:12px;
+
+        padding:15px;
 
     }
 
@@ -691,15 +722,29 @@ iframe{
 
     }
 
-    section{
+    .nav-logo{
 
-        padding:90px 20px;
+        height:60px;
 
     }
 
-    .hero h1{
+    .hero-logo{
 
-        font-size:4rem;
+        width:260px;
+
+    }
+
+    .profile-image{
+
+        width:240px;
+        height:240px;
+
+    }
+
+    .footer-profile{
+
+        width:130px;
+        height:130px;
 
     }
 
