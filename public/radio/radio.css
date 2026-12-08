@@ -1,0 +1,409 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Allura&display=swap');
+
+:root{
+
+    --ice:#74dfff;
+    --ice-light:#dff9ff;
+    --ice-glow:#43d4ff;
+
+    --black:#030507;
+    --dark:#08111a;
+    --card:#0d1825;
+
+    --border:rgba(116,223,255,.15);
+
+    --text:#eafcff;
+    --text-soft:#9fbccd;
+
+}
+
+body{
+
+    background:
+        radial-gradient(
+            circle at top,
+            rgba(67,212,255,.08),
+            transparent 40%
+        ),
+        #030507;
+
+    color:var(--text);
+
+    font-family:'Outfit',sans-serif;
+
+}
+
+.radio-page .hero{
+
+    min-height:70vh;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.6),
+            rgba(0,0,0,.85)
+        ),
+        url('/img/Urban Playground Boardwalk Splash.png');
+
+    background-size:cover;
+    background-position:center;
+
+}
+
+.radio-page .hero-logo{
+
+    width:420px;
+
+    max-width:90%;
+
+    margin:0 auto 25px;
+
+    filter:
+        drop-shadow(
+            0 0 35px rgba(116,223,255,.3)
+        );
+
+}
+
+.radio-player{
+
+    max-width:1100px;
+
+    margin:50px auto;
+
+    padding:25px;
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.02)
+        );
+
+    border:1px solid var(--border);
+
+    border-radius:32px;
+
+    backdrop-filter:blur(20px);
+
+    box-shadow:
+        0 20px 60px rgba(0,0,0,.45);
+
+}
+
+.radio-player iframe{
+
+    width:100%;
+
+    height:340px;
+
+    border:none;
+
+    border-radius:20px;
+
+    overflow:hidden;
+
+    background:#000;
+
+}
+
+.section-header{
+
+    max-width:900px;
+
+    margin:auto auto 60px;
+
+    text-align:center;
+
+}
+
+.section-badge{
+
+    color:var(--ice);
+
+    letter-spacing:4px;
+
+    text-transform:uppercase;
+
+    font-size:.85rem;
+
+}
+
+.section-header h2{
+
+    font-size:clamp(2rem,5vw,4rem);
+
+    margin-top:10px;
+
+    margin-bottom:15px;
+
+}
+
+.section-header p{
+
+    color:var(--text-soft);
+
+    line-height:1.8;
+
+}
+
+.now-playing{
+
+    max-width:1100px;
+
+    margin:auto;
+
+    padding:35px;
+
+    background:var(--card);
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    text-align:center;
+
+}
+
+.now-playing h3{
+
+    color:var(--ice);
+
+    margin-bottom:15px;
+
+}
+
+.card-grid{
+
+    max-width:1400px;
+
+    margin:auto;
+
+    display:grid;
+
+    grid-template-columns:
+        repeat(
+            auto-fit,
+            minmax(300px,1fr)
+        );
+
+    gap:25px;
+
+}
+
+.card{
+
+    background:
+        linear-gradient(
+            180deg,
+            rgba(255,255,255,.05),
+            rgba(255,255,255,.02)
+        );
+
+    border:1px solid var(--border);
+
+    border-radius:28px;
+
+    padding:35px;
+
+    backdrop-filter:blur(20px);
+
+    transition:.3s;
+
+}
+
+.card:hover{
+
+    transform:translateY(-5px);
+
+    border-color:var(--ice);
+
+}
+
+.card h3{
+
+    color:var(--ice-light);
+
+    margin-bottom:15px;
+
+}
+
+.card p{
+
+    color:var(--text-soft);
+
+    line-height:1.8;
+
+}
+
+.profile-image{
+
+    width:180px;
+
+    height:180px;
+
+    object-fit:cover;
+
+    border-radius:50%;
+
+    margin:0 auto 20px;
+
+    border:4px solid rgba(116,223,255,.25);
+
+    box-shadow:
+        0 0 35px rgba(67,212,255,.25);
+
+}
+
+.host-card{
+
+    text-align:center;
+
+}
+
+.playlist-card{
+
+    min-height:250px;
+
+}
+
+.radio-banner{
+
+    padding:100px 20px;
+
+    text-align:center;
+
+}
+
+.radio-banner h2{
+
+    font-size:clamp(2rem,5vw,4rem);
+
+    margin-bottom:20px;
+
+}
+
+.radio-banner p{
+
+    max-width:800px;
+
+    margin:auto;
+
+    color:var(--text-soft);
+
+    line-height:1.8;
+
+}
+
+.radio-cta{
+
+    text-align:center;
+
+    max-width:1000px;
+
+    margin:100px auto;
+
+}
+
+.radio-cta h2{
+
+    margin-bottom:20px;
+
+    font-size:3rem;
+
+}
+
+.radio-cta p{
+
+    color:var(--text-soft);
+
+    margin-bottom:30px;
+
+    line-height:1.8;
+
+}
+
+.radio-social{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:15px;
+
+    flex-wrap:wrap;
+
+}
+
+.radio-social a{
+
+    padding:14px 24px;
+
+    border-radius:999px;
+
+    border:1px solid var(--border);
+
+    transition:.3s;
+
+}
+
+.radio-social a:hover{
+
+    background:rgba(116,223,255,.1);
+
+    border-color:var(--ice);
+
+}
+
+footer{
+
+    padding:80px 20px;
+
+    text-align:center;
+
+    border-top:1px solid var(--border);
+
+}
+
+footer img{
+
+    width:150px;
+
+    margin:0 auto 20px;
+
+}
+
+footer h3{
+
+    color:var(--ice);
+
+    margin-bottom:10px;
+
+}
+
+footer p{
+
+    color:var(--text-soft);
+
+}
+
+@media(max-width:900px){
+
+    .radio-player iframe{
+
+        height:300px;
+
+    }
+
+    .card-grid{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .radio-page .hero-logo{
+
+        width:260px;
+
+    }
+
+}
