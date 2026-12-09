@@ -1,26 +1,37 @@
+/* =======================================================
+   BOARDWALK RADIO WAVES
+   GLACIER OCEAN THEME
+======================================================= */
+
 :root{
-    --bg:#000814;
-    --bg2:#001d3d;
-    --bg3:#003566;
+
+    --bg:#020814;
+    --bg2:#03192f;
+    --bg3:#06355f;
 
     --ice:#00b4d8;
     --ice2:#48cae4;
     --ice3:#90e0ef;
 
-    --success:#00ff88;
+    --wave:#caf0f8;
 
     --white:#ffffff;
 
-    --glass:rgba(255,255,255,.08);
-    --glass-strong:rgba(255,255,255,.12);
+    --glass:rgba(255,255,255,.06);
+    --glass2:rgba(255,255,255,.10);
 
     --border:rgba(255,255,255,.12);
 
-    --shadow:
-        0 20px 60px rgba(0,180,216,.18);
+    --sidebar:320px;
 
-    --sidebar-width:320px;
+    --shadow:
+    0 20px 60px rgba(0,180,216,.18);
+
 }
+
+/* =======================================================
+   RESET
+======================================================= */
 
 *{
     margin:0;
@@ -33,8 +44,12 @@ html{
 }
 
 body{
+
     font-family:'Outfit',sans-serif;
+
     color:#fff;
+
+    overflow-x:hidden;
 
     background:
     linear-gradient(
@@ -44,58 +59,123 @@ body{
         var(--bg3)
     );
 
-    overflow-x:hidden;
 }
 
+/* =======================================================
+   WIND ANIMATION
+======================================================= */
+
+body::before{
+
+    content:'';
+
+    position:fixed;
+
+    top:0;
+    left:-200%;
+
+    width:400%;
+
+    height:100%;
+
+    pointer-events:none;
+
+    z-index:1;
+
+    background:
+    repeating-linear-gradient(
+        110deg,
+        transparent 0px,
+        transparent 160px,
+        rgba(255,255,255,.015) 170px,
+        transparent 175px
+    );
+
+    animation:windMove 22s linear infinite;
+
+}
+
+@keyframes windMove{
+
+    from{
+        transform:translateX(0);
+    }
+
+    to{
+        transform:translateX(600px);
+    }
+
+}
+
+/* =======================================================
+   PALM TREES
+======================================================= */
+
+body::after{
+
+    content:'🌴     🌴';
+
+    position:fixed;
+
+    bottom:0;
+    left:0;
+
+    width:100%;
+
+    font-size:120px;
+
+    display:flex;
+    justify-content:space-between;
+
+    opacity:.08;
+
+    pointer-events:none;
+
+    z-index:1;
+
+    animation:palmSwing 8s ease-in-out infinite;
+
+}
+
+@keyframes palmSwing{
+
+    0%{
+        transform:rotate(-1deg);
+    }
+
+    50%{
+        transform:rotate(1deg);
+    }
+
+    100%{
+        transform:rotate(-1deg);
+    }
+
+}
+
+/* =======================================================
+   LINKS
+======================================================= */
+
 a{
+
     color:inherit;
+
     text-decoration:none;
+
 }
 
 img{
-    display:block;
+
     max-width:100%;
+
+    display:block;
+
 }
 
-section{
-    padding:100px 8%;
-}
-
-/* =========================
-   MENU TOGGLE
-========================= */
-
-.menu-toggle{
-    position:fixed;
-
-    top:20px;
-    left:20px;
-
-    z-index:2000;
-
-    width:55px;
-    height:55px;
-
-    border:none;
-
-    cursor:pointer;
-
-    border-radius:16px;
-
-    background:rgba(0,8,20,.85);
-
-    color:#fff;
-
-    font-size:1.4rem;
-
-    backdrop-filter:blur(20px);
-
-    box-shadow:var(--shadow);
-}
-
-/* =========================
+/* =======================================================
    SIDEBAR
-========================= */
+======================================================= */
 
 .radio-sidebar{
 
@@ -104,87 +184,133 @@ section{
     top:0;
     left:-320px;
 
-    width:var(--sidebar-width);
+    width:var(--sidebar);
 
     height:100vh;
 
     overflow-y:auto;
 
-    z-index:1500;
+    z-index:5000;
 
     background:
-    linear-gradient(
-        180deg,
-        #000814,
-        #001d3d
-    );
+    rgba(2,8,20,.96);
+
+    backdrop-filter:blur(30px);
 
     border-right:
-        1px solid rgba(255,255,255,.08);
+    1px solid rgba(255,255,255,.08);
 
-    transition:.35s ease;
+    transition:.35s;
 
     padding:30px;
 
 }
 
 .radio-sidebar.active{
-    left:0;
-}
 
-.sidebar-header{
-    text-align:center;
-    margin-bottom:35px;
+    left:0;
+
 }
 
 .sidebar-logo{
-    width:180px;
+
+    width:90px;
+
     margin:0 auto 15px;
+
+}
+
+.sidebar-header{
+
+    text-align:center;
+
+    margin-bottom:30px;
+
 }
 
 .sidebar-header h2{
-    margin-bottom:10px;
+
+    font-size:1.2rem;
+
 }
 
 .sidebar-header p{
+
     color:#b9dcea;
-    font-size:.9rem;
+
+    font-size:.85rem;
+
+    margin-top:8px;
+
 }
 
 .sidebar-nav{
+
     display:flex;
+
     flex-direction:column;
+
     gap:12px;
+
 }
 
 .sidebar-nav a{
 
-    background:rgba(255,255,255,.05);
-
-    border:1px solid rgba(255,255,255,.08);
-
-    border-radius:15px;
-
     padding:14px 18px;
+
+    border-radius:14px;
+
+    background:var(--glass);
+
+    border:1px solid rgba(255,255,255,.05);
 
     transition:.3s;
 
 }
 
 .sidebar-nav a:hover{
-    background:rgba(0,180,216,.18);
+
+    background:
+    rgba(0,180,216,.16);
+
 }
 
-.sidebar-nav hr{
+/* =======================================================
+   TOGGLE
+======================================================= */
+
+.menu-toggle{
+
+    position:fixed;
+
+    top:15px;
+    left:15px;
+
+    width:52px;
+    height:52px;
+
     border:none;
-    border-top:
-        1px solid rgba(255,255,255,.08);
-    margin:10px 0;
+
+    z-index:6000;
+
+    cursor:pointer;
+
+    color:#fff;
+
+    font-size:1.25rem;
+
+    border-radius:14px;
+
+    background:
+    rgba(0,8,20,.85);
+
+    backdrop-filter:blur(20px);
+
 }
 
-/* =========================
-   NAVBAR
-========================= */
+/* =======================================================
+   NAV
+======================================================= */
 
 .navbar{
 
@@ -195,46 +321,62 @@ section{
 
     width:100%;
 
-    padding:15px 90px;
-
-    z-index:999;
+    z-index:3000;
 
     display:flex;
+
     justify-content:space-between;
+
     align-items:center;
 
-    background:rgba(0,8,20,.65);
+    padding:12px 90px;
+
+    background:
+    rgba(0,8,20,.55);
 
     backdrop-filter:blur(20px);
 
     border-bottom:
-        1px solid rgba(255,255,255,.08);
+    1px solid rgba(255,255,255,.05);
 
 }
 
 .nav-logo{
-    height:65px;
+
+    height:36px;
+
+    width:auto;
+
 }
 
 .nav-live{
 
     display:flex;
+
     align-items:center;
+
     gap:10px;
 
+    font-size:.95rem;
+
     font-weight:700;
+
 }
 
 .live-dot{
 
-    width:12px;
-    height:12px;
+    width:10px;
+
+    height:10px;
 
     border-radius:50%;
 
-    background:var(--success);
+    background:#00ff88;
 
-    animation:pulse 1.5s infinite;
+    box-shadow:
+    0 0 12px #00ff88;
+
+    animation:pulse 1.4s infinite;
 
 }
 
@@ -254,9 +396,9 @@ section{
 
 }
 
-/* =========================
+/* =======================================================
    HERO
-========================= */
+======================================================= */
 
 .hero{
 
@@ -265,12 +407,12 @@ section{
     min-height:100vh;
 
     display:flex;
+
     justify-content:center;
+
     align-items:center;
 
     text-align:center;
-
-    overflow:hidden;
 
 }
 
@@ -279,95 +421,83 @@ section{
     content:'';
 
     position:absolute;
+
     inset:0;
 
     background:
         linear-gradient(
             rgba(0,8,20,.65),
-            rgba(0,8,20,.90)
+            rgba(0,8,20,.88)
         ),
         url('/img/waves.jpg');
 
     background-size:cover;
     background-position:center;
 
-    transform:scale(1.05);
-
 }
 
 .hero-content{
 
     position:relative;
-    z-index:2;
 
-    width:100%;
-    max-width:1000px;
+    z-index:10;
 
-    padding:40px;
+    max-width:900px;
+
+    padding:20px;
 
 }
 
 .hero-logo{
 
-    width:350px;
+    width:150px;
 
-    margin:0 auto 20px;
+    margin:0 auto 15px;
 
-    cursor:pointer;
+    filter:
+    drop-shadow(
+        0 0 25px rgba(0,180,216,.4)
+    );
 
-    transition:.3s;
-
-}
-
-.hero-logo:hover{
-    transform:scale(1.03);
 }
 
 .hero-badge{
 
     display:inline-block;
 
-    padding:12px 20px;
+    padding:10px 18px;
 
     border-radius:999px;
 
     background:
-        rgba(0,180,216,.15);
+    rgba(0,180,216,.15);
 
     border:
-        1px solid rgba(0,180,216,.30);
-
-    color:var(--ice3);
-
-    font-weight:700;
+    1px solid rgba(0,180,216,.3);
 
 }
 
 .hero h1{
 
-    margin-top:30px;
-    margin-bottom:20px;
-
-    font-size:
-        clamp(3rem,8vw,7rem);
-
-    line-height:.95;
-
-    font-weight:900;
+    display:none;
 
 }
 
 .hero p{
 
-    max-width:800px;
+    max-width:700px;
 
-    margin:auto;
+    margin:25px auto;
 
     font-size:1.15rem;
 
-    line-height:1.8;
+    line-height:1.9;
 
 }
+
+/* =======================================================
+   BUTTONS
+======================================================= */
 
 .hero-buttons{
 
@@ -377,23 +507,13 @@ section{
 
     flex-wrap:wrap;
 
-    gap:18px;
-
-    margin-top:40px;
+    gap:15px;
 
 }
 
-/* =========================
-   BUTTONS
-========================= */
-
 .btn{
 
-    display:inline-flex;
-    justify-content:center;
-    align-items:center;
-
-    padding:16px 35px;
+    padding:14px 28px;
 
     border-radius:999px;
 
@@ -404,7 +524,10 @@ section{
 }
 
 .btn:hover{
-    transform:translateY(-4px);
+
+    transform:
+    translateY(-4px);
+
 }
 
 .btn-primary{
@@ -421,17 +544,25 @@ section{
 
 }
 
-/* =========================
-   HEADINGS
-========================= */
+/* =======================================================
+   SECTIONS
+======================================================= */
+
+section{
+
+    position:relative;
+
+    z-index:5;
+
+    padding:90px 8%;
+
+}
 
 .section-header{
 
     text-align:center;
 
-    max-width:900px;
-
-    margin:0 auto 60px;
+    margin-bottom:50px;
 
 }
 
@@ -444,14 +575,9 @@ section{
     border-radius:999px;
 
     background:
-        rgba(0,180,216,.12);
-
-    border:
-        1px solid rgba(0,180,216,.25);
+    rgba(0,180,216,.15);
 
     color:var(--ice3);
-
-    font-weight:700;
 
 }
 
@@ -459,21 +585,25 @@ section{
 
     margin-top:20px;
 
-    font-size:3rem;
+    font-size:2.5rem;
 
 }
 
 .section-header p{
 
-    margin-top:15px;
+    max-width:700px;
 
-    color:#d7edf5;
+    margin:15px auto 0;
+
+    line-height:1.8;
+
+    color:#d4ecf4;
 
 }
 
-/* =========================
-   GLASS CARDS
-========================= */
+/* =======================================================
+   GLASS
+======================================================= */
 
 .glass-card{
 
@@ -482,25 +612,25 @@ section{
     backdrop-filter:blur(20px);
 
     border:
-        1px solid var(--border);
+    1px solid rgba(255,255,255,.08);
 
-    border-radius:28px;
+    border-radius:25px;
 
     box-shadow:var(--shadow);
 
 }
 
-/* =========================
+/* =======================================================
    PLAYER
-========================= */
+======================================================= */
 
 .player-card{
 
-    max-width:1200px;
+    max-width:1000px;
 
     margin:auto;
 
-    padding:25px;
+    padding:20px;
 
 }
 
@@ -510,25 +640,26 @@ section{
 
     border:none;
 
-    border-radius:20px;
+    border-radius:16px;
 
 }
 
-/* =========================
-   SOCIAL
-========================= */
+/* =======================================================
+   GRIDS
+======================================================= */
 
+.card-grid,
 .social-grid{
 
     display:grid;
 
     grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(250px,1fr)
-        );
+    repeat(
+        auto-fit,
+        minmax(250px,1fr)
+    );
 
-    gap:25px;
+    gap:20px;
 
     max-width:1200px;
 
@@ -536,9 +667,14 @@ section{
 
 }
 
+.card-grid .glass-card,
 .social-card{
 
-    padding:40px 20px;
+    padding:30px;
+
+}
+
+.social-card{
 
     text-align:center;
 
@@ -548,49 +684,10 @@ section{
 
 .social-card:hover{
 
-    transform:translateY(-8px);
+    transform:
+    translateY(-6px);
 
 }
-
-.social-card h3{
-
-    margin-top:15px;
-
-    color:var(--ice3);
-
-}
-
-/* =========================
-   GRID
-========================= */
-
-.card-grid{
-
-    display:grid;
-
-    grid-template-columns:
-        repeat(
-            auto-fit,
-            minmax(280px,1fr)
-        );
-
-    gap:25px;
-
-    max-width:1200px;
-
-    margin:auto;
-
-}
-
-.card-grid .glass-card{
-
-    padding:35px;
-
-}
-
-/* =========================
-   HOST CARD
-========================= */
 
 .host-card{
 
@@ -598,74 +695,54 @@ section{
 
     margin:auto;
 
-    text-align:center;
-
     padding:50px;
 
-}
-
-.host-card h2{
-
-    margin:20px 0;
-
-    font-size:3rem;
+    text-align:center;
 
 }
 
-.host-card p{
-
-    line-height:1.8;
-
-}
-
-/* =========================
+/* =======================================================
    FOOTER
-========================= */
+======================================================= */
 
 footer{
 
     text-align:center;
 
-    padding:80px 20px;
+    padding:60px 20px;
 
     border-top:
-        1px solid rgba(255,255,255,.08);
+    1px solid rgba(255,255,255,.05);
 
 }
 
 .footer-logo{
 
-    width:180px;
+    width:120px;
 
-    margin:0 auto 20px;
-
-}
-
-footer h3{
-
-    margin-bottom:10px;
+    margin:0 auto 15px;
 
 }
 
-/* =========================
+/* =======================================================
    MOBILE
-========================= */
+======================================================= */
 
 @media(max-width:900px){
 
     .navbar{
 
         padding:
-        15px
+        12px
         20px
-        15px
-        85px;
+        12px
+        80px;
 
     }
 
     .hero-logo{
 
-        width:250px;
+        width:120px;
 
     }
 
@@ -675,15 +752,15 @@ footer h3{
 
     }
 
-    .section-header h2{
+    section{
 
-        font-size:2.2rem;
+        padding:70px 20px;
 
     }
 
-    section{
+    .section-header h2{
 
-        padding:80px 20px;
+        font-size:2rem;
 
     }
 
