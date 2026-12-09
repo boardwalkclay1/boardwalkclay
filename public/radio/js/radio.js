@@ -1,45 +1,66 @@
-document.addEventListener("DOMContentLoaded", () => {
+import radioCore from "./modules/radioCore.js";
+import station from "./modules/station.js";
+import songCenter from "./modules/songCenter.js";
+import community from "./modules/community.js";
+import platform from "./modules/platform.js";
+import navigation from "./modules/navigation.js";
 
-    console.log("Boardwalk Radio Waves Loaded");
+const radio = {
 
-    const schedule = [
-        {
-            title: "Morning Wave",
-            time: "8:00 AM"
-        },
-        {
-            title: "Boardwalk Sessions",
-            time: "1:00 PM"
-        },
-        {
-            title: "Late Night Flow",
-            time: "9:00 PM"
-        }
-    ];
+    version: "1.0.0",
 
-    const playlistSection = document.querySelector("#playlists");
+    routes: {
 
-    if (!playlistSection) return;
+        home: "/",
+        radio: "/radio/",
+        community: "/community/",
+        chat: "/community/chat/",
+        events: "/events/",
+        schedule: "/radio/schedule/",
+        playlists: "/radio/playlists/",
+        sponsor: "/radio/sponsor/",
+        requests: "/radio/request/",
+        tickets: "/tickets/",
+        videos: "/videos/",
+        performances: "/performances/"
+    },
 
-    const upcoming = document.createElement("div");
+    modules: {
+        radioCore,
+        station,
+        songCenter,
+        community,
+        platform,
+        navigation
+    },
 
-    upcoming.className = "card-grid";
+    async init() {
 
-    schedule.forEach(show => {
+        await navigation.init();
 
-        const card = document.createElement("div");
+        await radioCore.init();
 
-        card.className = "card";
+        await station.init();
 
-        card.innerHTML = `
-            <h3>${show.title}</h3>
-            <p>${show.time}</p>
-        `;
+        await songCenter.init();
 
-        upcoming.appendChild(card);
+        await community.init();
 
-    });
+        await platform.init();
 
-    playlistSection.appendChild(upcoming);
+        console.log(
+            "Boardwalk Radio Waves Ready"
+        );
 
-});
+    }
+
+};
+
+window.radio = radio;
+
+document.addEventListener(
+    "DOMContentLoaded",
+    () => radio.init()
+);
+
+export default radio;
