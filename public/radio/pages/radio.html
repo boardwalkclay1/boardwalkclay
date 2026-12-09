@@ -8,20 +8,21 @@
 <title>Boardwalk Radio Waves</title>
 
 <meta name="description" content="Boardwalk Radio Waves • Ocean Vibes • Longboard Flow • Great Music">
-
 <meta name="theme-color" content="#00b4d8">
 
 <link rel="manifest" href="/radio/manifest.json">
 
+<meta property="og:site_name" content="Boardwalk Radio Waves">
 <meta property="og:title" content="Boardwalk Radio Waves">
 <meta property="og:description" content="Ocean Vibes • Longboard Flow • Great Music">
-<meta property="og:image" content="/img/brw-logo.png">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://yourdomain.com/radio/">
+<meta property="og:image" content="https://yourdomain.com/img/brw-logo.png">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Boardwalk Radio Waves">
 <meta name="twitter:description" content="Ocean Vibes • Longboard Flow • Great Music">
-<meta name="twitter:image" content="/img/brw-logo.png">
+<meta name="twitter:image" content="https://yourdomain.com/img/brw-logo.png">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -34,33 +35,118 @@
 
 <body>
 
-<nav class="navbar">
+<button
+    id="menuToggle"
+    class="menu-toggle"
+    aria-label="Open Menu">
 
-    <a href="/" class="logo">
+    ☰
+
+</button>
+
+<aside
+    id="radioSidebar"
+    class="radio-sidebar">
+
+    <div class="sidebar-header">
+
         <img
             src="/img/brw-logo.png"
             alt="Boardwalk Radio Waves"
-            class="nav-logo">
-    </a>
+            class="sidebar-logo">
 
-    <div class="nav-links">
-        <a href="#radio-player">Listen</a>
-        <a href="#video">Video</a>
-        <a href="#clay">Clay</a>
-        <a href="#community">Community</a>
-        <a href="#shows">Shows</a>
+        <h2>
+            Boardwalk Radio Waves
+        </h2>
+
+        <p>
+            Ocean Vibes • Longboard Flow • Great Music
+        </p>
+
     </div>
 
-</nav>
+    <nav class="sidebar-nav">
+
+        <a href="/radio/">
+            📻 Radio Home
+        </a>
+
+        <a href="/radio/schedule/">
+            📅 Schedule
+        </a>
+
+        <a href="/radio/shows/">
+            🎙 Shows
+        </a>
+
+        <a href="/radio/playlists/">
+            🎵 Playlists
+        </a>
+
+        <a href="/radio/sponsor/">
+            💲 Sponsor A Song
+        </a>
+
+        <a href="/radio/requests/">
+            🎶 Song Requests
+        </a>
+
+        <a href="/radio/community/">
+            👥 Community
+        </a>
+
+        <a href="/radio/chat/">
+            💬 Live Chat
+        </a>
+
+        <a href="/radio/events/">
+            🌊 Events
+        </a>
+
+        <a href="/radio/library/">
+            📚 Music Library
+        </a>
+
+        <a href="/radio/account/">
+            👤 My Account
+        </a>
+
+        <a href="/radio/settings/">
+            ⚙ Settings
+        </a>
+
+        <hr>
+
+        <a href="/">
+            🏠 Boardwalk Playground
+        </a>
+
+        <a href="/performances/">
+            🛹 Performances
+        </a>
+
+        <a href="/coaching/">
+            🎯 Coaching
+        </a>
+
+    </nav>
+
+</aside>
 
 <header class="hero">
 
     <div class="hero-content">
 
-        <img
-            src="/img/brw-logo.png"
-            alt="Boardwalk Radio Waves"
-            class="hero-logo">
+        <a
+            href="#"
+            id="logoMenuButton">
+
+            <img
+                src="/img/brw-logo.png"
+                alt="Boardwalk Radio Waves"
+                class="hero-logo">
+
+        </a>
 
         <div class="hero-badge">
             🌊 STREAMING WORLDWIDE 24/7
@@ -78,19 +164,35 @@
 
             Powered by creativity,
             movement,
-            community,
+            community
             and the energy of the boardwalk.
 
         </p>
 
         <div class="hero-buttons">
 
-            <a href="#radio-player" class="btn btn-primary">
+            <a
+                href="#radio-player"
+                class="btn btn-primary">
+
                 Listen Live
+
             </a>
 
-            <a href="#clay" class="btn btn-secondary">
-                Meet Clay
+            <a
+                href="/radio/sponsor/"
+                class="btn btn-primary">
+
+                Sponsor A Song
+
+            </a>
+
+            <a
+                href="/radio/community/"
+                class="btn btn-secondary">
+
+                Join Community
+
             </a>
 
         </div>
@@ -113,7 +215,8 @@
 
         <p>
 
-            Tune in from anywhere and ride the wave.
+            Streaming live through
+            Boardwalk Radio Waves.
 
         </p>
 
@@ -140,77 +243,182 @@
 
 </section>
 
-<section id="video">
+<section id="current-radio-data">
 
     <div class="section-header">
 
         <span class="section-badge">
-            FEATURED PERFORMANCE
+            LIVE DATA
         </span>
 
         <h2>
-            Boardwalk Clay In Motion
+            Current Broadcast
         </h2>
 
     </div>
 
-    <div class="glass-card video-card">
+    <div class="card-grid">
 
-        <iframe
-            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FBETMusic%2Fvideos%2F3306042516346592%2F&show_text=false"
-            allowfullscreen>
-        </iframe>
+        <div
+            id="currentSongCard"
+            class="glass-card">
+
+            Loading current song...
+
+        </div>
+
+        <div
+            id="currentShowCard"
+            class="glass-card">
+
+            Loading current show...
+
+        </div>
+
+        <div
+            id="upcomingShowCard"
+            class="glass-card">
+
+            Loading schedule...
+
+        </div>
 
     </div>
 
 </section>
 
-<section id="clay">
+<section id="sponsor-section">
 
-    <div class="about-grid">
+    <div class="section-header">
 
-        <div>
+        <span class="section-badge">
+            SPONSOR A SONG
+        </span>
 
-            <img
-                src="/img/me-profile.jpeg"
-                alt="Boardwalk Clay"
-                class="profile-image">
+        <h2>
+            Grow The Music Library
+        </h2>
+
+        <p>
+
+            Submit a song and help expand
+            the Boardwalk Radio Waves catalog.
+
+        </p>
+
+    </div>
+
+    <div class="glass-card host-card">
+
+        <h3>
+            Song Sponsorship
+        </h3>
+
+        <p>
+
+            Sponsor a song for $3.
+            If the station already owns it,
+            the sponsorship supports future growth.
+            If not,
+            the song can be purchased and added
+            to the library.
+
+        </p>
+
+        <div class="hero-buttons">
+
+            <a
+                href="/radio/sponsor/"
+                class="btn btn-primary">
+
+                Sponsor A Song
+
+            </a>
+
+            <a
+                href="/radio/requests/"
+                class="btn btn-secondary">
+
+                Free Request
+
+            </a>
 
         </div>
 
-        <div>
+    </div>
 
-            <span class="section-badge">
-                BOARDWALK CLAY
-            </span>
+</section>
 
-            <h2>
-                Longboard Dancer.<br>
-                Performer.<br>
-                Creator.
-            </h2>
+<section id="socials">
 
-            <p>
+    <div class="section-header">
 
-                Boardwalk Clay is a professional longboard
-                performer and community builder whose content
-                has reached millions across social media.
+        <span class="section-badge">
+            FOLLOW
+        </span>
 
-                Boardwalk Radio Waves extends that same energy
-                into music, conversation, events,
-                creativity and positive community experiences.
+        <h2>
+            Connect Everywhere
+        </h2>
 
-            </p>
+        <p>
 
-            <div class="hero-buttons">
+            Follow Boardwalk Clay and
+            Boardwalk Radio Waves.
 
-                <a href="#community" class="btn btn-primary">
-                    Join The Community
-                </a>
+        </p>
 
-            </div>
+    </div>
 
-        </div>
+    <div class="social-grid">
+
+        <a
+            href="YOUR_TIKTOK_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card">
+
+            <h3>
+                TikTok
+            </h3>
+
+        </a>
+
+        <a
+            href="YOUR_INSTAGRAM_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card">
+
+            <h3>
+                Instagram
+            </h3>
+
+        </a>
+
+        <a
+            href="YOUR_FACEBOOK_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card">
+
+            <h3>
+                Facebook
+            </h3>
+
+        </a>
+
+        <a
+            href="YOUR_YOUTUBE_URL"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="glass-card social-card">
+
+            <h3>
+                YouTube
+            </h3>
+
+        </a>
 
     </div>
 
@@ -221,41 +429,47 @@
     <div class="section-header">
 
         <span class="section-badge">
-            CONNECT
+            COMMUNITY
         </span>
 
         <h2>
-            Follow The Wave
+            Join The Wave
         </h2>
-
-        <p>
-
-            Connect with the growing Boardwalk community.
-
-        </p>
 
     </div>
 
-    <div class="social-grid">
+    <div class="card-grid">
 
-        <a href="#" class="glass-card social-card">
-            <span>🎵</span>
-            <h3>TikTok</h3>
+        <a
+            href="/radio/community/"
+            class="glass-card">
+
+            Community Feed
+
         </a>
 
-        <a href="#" class="glass-card social-card">
-            <span>📸</span>
-            <h3>Instagram</h3>
+        <a
+            href="/radio/chat/"
+            class="glass-card">
+
+            Live Chat
+
         </a>
 
-        <a href="#" class="glass-card social-card">
-            <span>📘</span>
-            <h3>Facebook</h3>
+        <a
+            href="/radio/events/"
+            class="glass-card">
+
+            Events
+
         </a>
 
-        <a href="#" class="glass-card social-card">
-            <span>▶️</span>
-            <h3>YouTube</h3>
+        <a
+            href="/radio/account/"
+            class="glass-card">
+
+            Account
+
         </a>
 
     </div>
@@ -276,126 +490,25 @@
 
     </div>
 
-    <div class="card-grid">
+    <div
+        id="featuredShows"
+        class="card-grid">
 
         <div class="glass-card">
-
-            <h3>
-                Morning Wave
-            </h3>
-
-            <p>
-
-                Positive music and energy
-                to start the day.
-
-            </p>
-
+            Morning Wave
         </div>
 
         <div class="glass-card">
-
-            <h3>
-                Boardwalk Sessions
-            </h3>
-
-            <p>
-
-                Music,
-                creativity,
-                culture and connection.
-
-            </p>
-
+            Boardwalk Sessions
         </div>
 
         <div class="glass-card">
-
-            <h3>
-                Sunset Cruise
-            </h3>
-
-            <p>
-
-                The soundtrack for evening rides
-                and ocean vibes.
-
-            </p>
-
+            Sunset Cruise
         </div>
 
         <div class="glass-card">
-
-            <h3>
-                Night Flow
-            </h3>
-
-            <p>
-
-                Smooth sounds,
-                late-night energy
-                and relaxing rhythms.
-
-            </p>
-
+            Night Flow
         </div>
-
-    </div>
-
-</section>
-
-<section class="host-section">
-
-    <div class="glass-card host-card">
-
-        <span class="section-badge">
-            OPEN INVITATION
-        </span>
-
-        <h2>
-            Become A Future Host
-        </h2>
-
-        <p>
-
-            Musicians,
-            skaters,
-            artists,
-            creators,
-            community leaders and storytellers
-            will eventually have opportunities
-            to host their own shows and share their voices.
-
-        </p>
-
-    </div>
-
-</section>
-
-<section class="cta-section">
-
-    <div class="glass-card host-card">
-
-        <span class="section-badge">
-            JOIN THE WAVE
-        </span>
-
-        <h2>
-            More Than Just A Radio Station
-        </h2>
-
-        <p>
-
-            Music.
-            Community.
-            Creativity.
-            Movement.
-
-            Boardwalk Radio Waves is growing into a place
-            where people can listen, connect, collaborate
-            and build something positive together.
-
-        </p>
 
     </div>
 
@@ -413,13 +526,15 @@
     </h3>
 
     <p>
+
         Ocean Vibes • Longboard Flow • Great Music
+
     </p>
 
 </footer>
 
-<script src="/js/radio.js"></script>
-<script src="/js/app.js"></script>
+<script type="module" src="/js/radio.js"></script>
+<script type="module" src="/js/app.js"></script>
 
 </body>
 </html>
