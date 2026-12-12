@@ -80,3 +80,5 @@ class RadioMenu {
 }
 
 window.radioMenu = new RadioMenu();
+
+export default menu;
