@@ -25,19 +25,12 @@ class RadioMenu {
             <div class="radio-menu-content">
 
                 <button data-panel="schedule">Schedule</button>
-
                 <button data-panel="chat">Community Chat</button>
-
                 <button data-panel="requests">Song Requests</button>
-
                 <button data-panel="podcasts">Podcasts</button>
-
                 <button data-panel="shows">Shows</button>
-
                 <button data-panel="events">Events</button>
-
                 <button data-panel="about">About Station</button>
-
                 <button data-panel="settings">Settings</button>
 
             </div>
@@ -56,7 +49,6 @@ class RadioMenu {
 
         this.drawer.addEventListener('click', e => {
             const btn = e.target.closest('button[data-panel]');
-
             if (!btn) return;
 
             const panel = btn.dataset.panel;
@@ -79,6 +71,7 @@ class RadioMenu {
     }
 }
 
-window.radioMenu = new RadioMenu();
+const radioMenu = new RadioMenu();
+window.radioMenu = radioMenu;
 
-export default menu;
+export default RadioMenu;
