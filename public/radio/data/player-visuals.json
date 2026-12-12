@@ -3,7 +3,7 @@
 
   "visuals": {
     "vinyl": {
-      "src": "/radio/img/player/vinyl.png",
+      "src": "/radio/img/puff/puff-smiles.jpg",
       "rotate": true
     },
 
@@ -23,7 +23,7 @@
     },
 
     "visual5": {
-      "src": "/radio/img/player/visual5.png",
+      "src": "/radio/img/puff/puffy-puff.jpg",
       "rotate": false
     }
   }
