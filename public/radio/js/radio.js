@@ -1,5 +1,5 @@
-import radioCore from "./modules/radioCore.js";
-import station from "./modules/station.js";
+import visuals from "/radio/js/modules/structure/player-visuals.js";
+import menu from "/radio/js/modules/structure/radio-menu.js";
 import songCenter from "./modules/songCenter.js";
 import community from "./modules/community.js";
 import platform from "./modules/platform.js";
