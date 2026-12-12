@@ -40,3 +40,5 @@ export async function loadPlayerVisual() {
     }
 
 }
+
+export default visuals;
