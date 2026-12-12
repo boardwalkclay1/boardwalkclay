@@ -27,13 +27,13 @@
 
   "icons": [
     {
-      "src": "/radio/img/icons/icon-192.png",
+      "src": "/radio/img/puff/BSR-girl.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/radio/img/icons/icon-512.png",
+      "src": "/radio/img/puff/BSR-girl.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
