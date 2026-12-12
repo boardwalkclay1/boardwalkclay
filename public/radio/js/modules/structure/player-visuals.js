@@ -1,44 +1,23 @@
 export async function loadPlayerVisual() {
-
     try {
-
-        const response = await fetch(
-            '/radio/data/player-visual.json'
-        );
-
+        const response = await fetch('/radio/data/player-visual.json');
         const config = await response.json();
 
-        const active =
-            config.visuals[config.active];
+        const active = config.visuals[config.active];
 
-        const img =
-            document.getElementById(
-                'playerVisual'
-            );
-
+        const img = document.getElementById('playerVisual');
         img.src = active.src;
 
-        img.classList.remove(
-            'player-rotate'
-        );
+        img.classList.remove('player-rotate');
 
         if (active.rotate) {
-
-            img.classList.add(
-                'player-rotate'
-            );
-
+            img.classList.add('player-rotate');
         }
 
     } catch (err) {
-
-        console.error(
-            'Player visual failed:',
-            err
-        );
-
+        console.error('Player visual failed:', err);
     }
-
 }
 
-export default visuals;
+// Correct default export
+export default loadPlayerVisual;
