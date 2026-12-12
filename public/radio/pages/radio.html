@@ -5,20 +5,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Boardwalk Radio Waves</title>
+<title>Boardwalk Skate Radio | BSR</title>
 
-<meta name="description" content="Ocean Vibes • Longboard Flow • Great Music">
-<meta name="theme-color" content="#00b4d8">
+<meta
+    name="description"
+    content="Boardwalk Skate Radio. The World's Skate Radio Station.">
 
-<link rel="manifest" href="/radio/manifest.json">
+<meta
+    name="theme-color"
+    content="#00b4d8">
+
+<link
+    rel="manifest"
+    href="/radio/manifest.json">
 
 <!-- Open Graph -->
 
-<meta property="og:site_name" content="Boardwalk Radio Waves">
-<meta property="og:title" content="Boardwalk Radio Waves">
-<meta property="og:description" content="Ocean Vibes • Longboard Flow • Great Music">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://boardwalkclay.party/radio/">
+<meta
+    property="og:site_name"
+    content="Boardwalk Skate Radio">
+
+<meta
+    property="og:title"
+    content="Boardwalk Skate Radio | BSR">
+
+<meta
+    property="og:description"
+    content="The World's Skate Radio Station">
+
+<meta
+    property="og:type"
+    content="website">
+
+<meta
+    property="og:url"
+    content="https://boardwalkclay.party/radio/">
 
 <meta
     property="og:image"
@@ -34,13 +55,21 @@
 
 <meta
     property="og:image:alt"
-    content="Boardwalk Radio Waves">
+    content="Boardwalk Skate Radio">
 
 <!-- Twitter -->
 
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Boardwalk Radio Waves">
-<meta name="twitter:description" content="Ocean Vibes • Longboard Flow • Great Music">
+<meta
+    name="twitter:card"
+    content="summary_large_image">
+
+<meta
+    name="twitter:title"
+    content="Boardwalk Skate Radio | BSR">
+
+<meta
+    name="twitter:description"
+    content="The World's Skate Radio Station">
 
 <meta
     name="twitter:image"
@@ -55,7 +84,7 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet">
 
-<!-- Radio CSS -->
+<!-- Styles -->
 
 <link
     rel="stylesheet"
@@ -71,11 +100,11 @@
 
     <main id="radioStage">
 
-        <!-- Station Logo -->
+        <!-- BSR Logo -->
 
         <img
             src="/img/brw-logo.png"
-            alt="Boardwalk Radio Waves"
+            alt="Boardwalk Skate Radio"
             class="station-logo">
 
         <!-- Dynamic Visual
@@ -88,21 +117,35 @@
             <img
                 id="playerVisual"
                 src=""
-                alt="Current Radio Visual">
+                alt="Current Player Visual">
 
         </div>
 
-        <!-- Live Status -->
+        <!-- Live Indicator -->
 
         <div class="live-status">
 
             <span class="live-dot"></span>
 
-            LIVE NOW
+            LIVE
 
         </div>
 
-        <!-- Metadata Loaded By JS -->
+        <!-- Station Title -->
+
+        <div id="stationTitle">
+
+            BOARDWALK SKATE RADIO
+
+        </div>
+
+        <div id="stationTagline">
+
+            THE WORLD'S SKATE RADIO STATION
+
+        </div>
+
+        <!-- Song Data -->
 
         <div id="nowPlaying">
 
@@ -112,11 +155,11 @@
 
         <div id="currentShow">
 
-            Boardwalk Radio Waves
+            BSR Live Broadcast
 
         </div>
 
-        <!-- Live365 Player -->
+        <!-- Live Stream -->
 
         <div id="livePlayer">
 
@@ -132,11 +175,11 @@
 
     </main>
 
-    <!-- Puff Floating Menu -->
+    <!-- Puff Menu -->
 
     <button
         id="puffMenu"
-        aria-label="Open Radio Menu">
+        aria-label="Open BSR Menu">
 
         <img
             src="/radio/img/puff/puff-music.jpg"
@@ -152,31 +195,31 @@
 
             <img
                 src="/img/brw-logo.png"
-                alt="Boardwalk Radio Waves">
+                alt="Boardwalk Skate Radio">
 
             <h2>
-                Boardwalk Radio Waves
+                Boardwalk Skate Radio
             </h2>
 
             <p>
-                Ocean Vibes • Longboard Flow • Great Music
+                The World's Skate Radio Station
             </p>
 
         </div>
 
-        <!-- Filled by radio-menu.js -->
+        <!-- radio-menu.js injects content here -->
 
         <div id="radioMenuContent"></div>
 
     </aside>
 
-    <!-- SPA Content Area -->
+    <!-- SPA Panel Area -->
 
     <section id="panelContainer"></section>
 
 </div>
 
-<!-- Main Entry Point -->
+<!-- Main Application -->
 
 <script
     type="module"
