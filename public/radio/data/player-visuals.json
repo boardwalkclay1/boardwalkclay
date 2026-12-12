@@ -1,0 +1,30 @@
+{
+  "active": "vinyl",
+
+  "visuals": {
+    "vinyl": {
+      "src": "/radio/img/player/vinyl.png",
+      "rotate": true
+    },
+
+    "puff": {
+      "src": "/radio/img/player/puff.png",
+      "rotate": false
+    },
+
+    "visual3": {
+      "src": "/radio/img/puff/BSR-girl.jpg",
+      "rotate": false
+    },
+
+    "visual4": {
+      "src": "/radio/img/player/visual4.png",
+      "rotate": false
+    },
+
+    "visual5": {
+      "src": "/radio/img/player/visual5.png",
+      "rotate": false
+    }
+  }
+}
