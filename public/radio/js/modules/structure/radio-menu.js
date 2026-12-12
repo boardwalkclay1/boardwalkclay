@@ -11,7 +11,7 @@ class RadioMenu {
 
         btn.innerHTML = `
             <img
-                src="/radio/img/puff/puff-music.jpg"
+                src="/radio/img/puffy/BSR-girl.jpg"
                 alt="Menu"
             >
         `;
