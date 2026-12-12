@@ -3,17 +3,17 @@
 
   "visuals": {
     "vinyl": {
-      "src": "/radio/img/puff/puff-smiles.jpg",
+      "src": "/radio/img/puffy/puff-look.jpg",
       "rotate": true
     },
 
     "puff": {
-      "src": "/radio/img/player/puff.png",
+      "src": "/radio/img/puffy/puff-city-skate.jpg",
       "rotate": false
     },
 
     "visual3": {
-      "src": "/radio/img/puff/BSR-girl.jpg",
+      "src": "/radio/img/puffy/puff-smiles.jpg",
       "rotate": false
     },
 
