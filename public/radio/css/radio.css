@@ -1,13 +1,12 @@
 /* =======================================================
-   BOARDWALK SKATE RADIO (BSR)
-   RADIO APP CSS
+   BOARDWALK SKATE RADIO — SKATE THEME
+   FULL REBUILT CSS
 ======================================================= */
 
 :root{
-
-    --bg:#020814;
-    --bg2:#03192f;
-    --bg3:#06355f;
+    --bg:#0a0f1a;
+    --bg2:#0f1f33;
+    --bg3:#123a5c;
 
     --ice:#00b4d8;
     --ice2:#48cae4;
@@ -20,9 +19,11 @@
 
     --border:rgba(255,255,255,.08);
 
-    --shadow:
-    0 0 40px rgba(0,180,216,.20);
+    --shadow:0 0 40px rgba(0,180,216,.20);
 
+    --skate-orange:#ff7b00;
+    --skate-yellow:#ffd000;
+    --skate-pink:#ff4dc4;
 }
 
 /* =======================================================
@@ -35,77 +36,46 @@
     box-sizing:border-box;
 }
 
-html,
-body{
+html,body{
     width:100%;
     height:100%;
 }
 
 body{
-
     font-family:'Outfit',sans-serif;
-
     color:#fff;
-
     overflow:hidden;
 
     background:
-    linear-gradient(
-        180deg,
-        var(--bg),
-        var(--bg2),
-        var(--bg3)
-    );
-
+        linear-gradient(180deg,var(--bg),var(--bg2),var(--bg3));
 }
 
 /* =======================================================
-   OCEAN MOTION
+   SKATE SCRATCH TEXTURE
 ======================================================= */
 
 body::before{
-
     content:'';
-
     position:fixed;
-
-    top:0;
-    left:-200%;
-
-    width:400%;
-    height:100%;
-
+    inset:0;
     pointer-events:none;
-
     z-index:1;
 
     background:
-    repeating-linear-gradient(
-        115deg,
-        transparent 0px,
-        transparent 180px,
-        rgba(255,255,255,.02) 190px,
-        transparent 200px
-    );
+        repeating-linear-gradient(
+            115deg,
+            transparent 0px,
+            transparent 180px,
+            rgba(255,255,255,.02) 190px,
+            transparent 200px
+        );
 
-    animation:
-    oceanFlow
-    35s
-    linear
-    infinite;
-
+    animation:skateFlow 35s linear infinite;
 }
 
-@keyframes oceanFlow{
-
-    from{
-        transform:translateX(0);
-    }
-
-    to{
-        transform:translateX(800px);
-    }
-
+@keyframes skateFlow{
+    from{ transform:translateX(0); }
+    to{ transform:translateX(800px); }
 }
 
 /* =======================================================
@@ -113,20 +83,16 @@ body::before{
 ======================================================= */
 
 #app{
-
     width:100vw;
     height:100vh;
 
     position:relative;
-
     display:flex;
     justify-content:center;
     align-items:flex-start;
 
     padding-top:15px;
-
     z-index:5;
-
 }
 
 /* =======================================================
@@ -134,19 +100,13 @@ body::before{
 ======================================================= */
 
 #radioStage{
-
     width:min(900px,90vw);
-
     display:flex;
     flex-direction:column;
     align-items:center;
-
     text-align:center;
-
     position:relative;
-
     z-index:10;
-
 }
 
 /* =======================================================
@@ -154,112 +114,80 @@ body::before{
 ======================================================= */
 
 .station-logo{
+    width:120px;
+    margin-bottom:15px;
 
-    width:110px;
-
-    margin-bottom:10px;
-
-    filter:
-        drop-shadow(
-            0 0 25px rgba(0,180,216,.4)
-        );
-
+    filter:drop-shadow(0 0 25px var(--ice));
 }
 
 /* =======================================================
-   PLAYER VISUAL
+   PLAYER BACKGROUND (FROM JSON)
 ======================================================= */
 
-#playerVisualContainer{
+#playerBackground{
+    width:min(900px,90vw);
+    height:420px;
 
-    width:min(220px,60vw);
-    height:min(220px,60vw);
+    margin:0 auto 20px;
+    position:relative;
 
-    display:flex;
-    align-items:center;
-    justify-content:center;
+    border-radius:28px;
+    overflow:hidden;
 
-    margin:0 auto 10px;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
 
+    box-shadow:0 0 40px rgba(0,180,216,.35);
+
+    border:2px solid rgba(255,255,255,.08);
 }
 
+/* =======================================================
+   PLAYER VISUAL (VINYL / PUFF / ETC)
+======================================================= */
+
 #playerVisual{
+    position:absolute;
+    inset:0;
 
     width:100%;
     height:100%;
-
-    display:block;
-
     object-fit:contain;
 
-    opacity:1;
-    visibility:visible;
+    z-index:5;
 
-    transition:.4s ease;
-
-    filter:
-        drop-shadow(
-            0 0 30px rgba(0,180,216,.45)
-        );
-
+    filter:drop-shadow(0 0 30px rgba(0,180,216,.45));
 }
 
-/* =======================================================
-   PLAYER ROTATION
-======================================================= */
-
 .player-rotate{
-
-    animation:
-        radioSpin
-        18s
-        linear
-        infinite;
-
+    animation:radioSpin 18s linear infinite;
 }
 
 @keyframes radioSpin{
-
-    from{
-        transform:rotate(0deg);
-    }
-
-    to{
-        transform:rotate(360deg);
-    }
-
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
 }
 
 /* =======================================================
-   STATION BRANDING
+   SKATE TITLE + TAGLINE
 ======================================================= */
 
 #stationTitle{
-
-    font-size:2rem;
-
+    font-size:2.4rem;
     font-weight:900;
-
     letter-spacing:3px;
-
     margin-bottom:6px;
-
-    color:#fff;
-
+    color:var(--skate-yellow);
+    text-shadow:0 0 15px rgba(255,208,0,.4);
 }
 
 #stationTagline{
-
     color:var(--ice3);
-
-    font-size:.85rem;
-
+    font-size:.9rem;
     letter-spacing:2px;
-
     text-transform:uppercase;
-
     margin-bottom:15px;
-
 }
 
 /* =======================================================
@@ -267,53 +195,27 @@ body::before{
 ======================================================= */
 
 .live-status{
-
     display:flex;
-
     align-items:center;
     justify-content:center;
-
     gap:10px;
-
     margin-bottom:12px;
-
     font-weight:700;
-
 }
 
 .live-dot{
-
-    width:10px;
-    height:10px;
-
+    width:12px;
+    height:12px;
     border-radius:50%;
-
     background:#00ff88;
-
-    box-shadow:
-        0 0 15px #00ff88;
-
-    animation:
-        pulse
-        1.2s
-        infinite;
-
+    box-shadow:0 0 15px #00ff88;
+    animation:pulse 1.2s infinite;
 }
 
 @keyframes pulse{
-
-    0%{
-        transform:scale(1);
-    }
-
-    50%{
-        transform:scale(1.4);
-    }
-
-    100%{
-        transform:scale(1);
-    }
-
+    0%{ transform:scale(1); }
+    50%{ transform:scale(1.4); }
+    100%{ transform:scale(1); }
 }
 
 /* =======================================================
@@ -321,71 +223,70 @@ body::before{
 ======================================================= */
 
 #nowPlaying{
-
-    font-size:1.25rem;
-
+    font-size:1.35rem;
     font-weight:700;
-
     margin-bottom:8px;
-
 }
 
 #currentShow{
-
     color:var(--ice3);
-
     font-size:.95rem;
-
     margin-bottom:15px;
-
     opacity:.9;
-
 }
 
 /* =======================================================
-   PLAYER CARD
+   PLAYER CONTROLS (CUSTOM ICONS)
 ======================================================= */
 
-#livePlayer{
-
-    width:100%;
-
-    max-width:700px;
-
-    margin:auto;
-
-    padding:15px;
-
-    border-radius:24px;
-
-    background:var(--glass);
-
-    backdrop-filter:blur(20px);
-
-    border:1px solid var(--border);
-
-    box-shadow:var(--shadow);
-
+.player-controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:35px;
+    margin-top:20px;
 }
 
-#livePlayer iframe{
+.player-btn{
+    width:80px;
+    height:80px;
 
-    width:100%;
+    background-size:cover;
+    background-position:center;
+    background-repeat:no-repeat;
 
     border:none;
+    cursor:pointer;
 
-    border-radius:16px;
+    filter:drop-shadow(0 0 20px rgba(0,180,216,.45));
+    transition:.25s;
+}
 
+.player-btn:hover{
+    transform:scale(1.08);
+}
+
+/* These are swapped by JS */
+#playPauseBtn.playing{
+    background-image:url('/radio/img/icons/pause.png');
+}
+
+#playPauseBtn.paused{
+    background-image:url('/radio/img/icons/play.png');
+}
+
+#volumeBtn{
+    width:65px;
+    height:65px;
+    background-image:url('/radio/img/icons/volume.png');
 }
 
 /* =======================================================
-   PUFF MENU BUTTON
+   PUFF SKATE BUTTON
 ======================================================= */
 
 #puffMenu{
-
     position:fixed;
-
     right:-55px;
     bottom:-55px;
 
@@ -393,46 +294,31 @@ body::before{
     height:200px;
 
     border:none;
-
     background:none;
-
     cursor:pointer;
 
     z-index:5000;
-
     transition:.3s ease;
-
 }
 
 #puffMenu:hover{
-
-    transform:
-        translate(-15px,-15px);
-
+    transform:translate(-15px,-15px);
 }
 
 #puffMenu img{
-
     width:100%;
     height:100%;
-
     object-fit:cover;
-
     border-radius:50%;
-
-    box-shadow:
-        0 0 40px rgba(0,180,216,.40);
-
+    box-shadow:0 0 40px var(--skate-pink);
 }
 
 /* =======================================================
-   DRAWER
+   DRAWER (SKATE STYLE)
 ======================================================= */
 
 #radioDrawer{
-
     position:fixed;
-
     top:0;
     right:-420px;
 
@@ -441,26 +327,18 @@ body::before{
 
     z-index:4500;
 
-    background:
-        rgba(2,8,20,.96);
-
+    background:rgba(10,15,26,.96);
     backdrop-filter:blur(30px);
 
-    border-left:
-        1px solid rgba(255,255,255,.08);
+    border-left:2px solid rgba(255,255,255,.08);
 
     transition:.35s ease;
-
     overflow-y:auto;
-
     padding:30px;
-
 }
 
 body.drawer-open #radioDrawer{
-
     right:0;
-
 }
 
 /* =======================================================
@@ -468,35 +346,24 @@ body.drawer-open #radioDrawer{
 ======================================================= */
 
 .drawer-header{
-
     text-align:center;
-
     margin-bottom:25px;
-
 }
 
 .drawer-header img{
-
     width:90px;
-
     margin:0 auto 15px;
-
 }
 
 .drawer-header h2{
-
-    font-size:1.25rem;
-
+    font-size:1.35rem;
+    color:var(--skate-orange);
 }
 
 .drawer-header p{
-
     margin-top:8px;
-
     font-size:.9rem;
-
     color:var(--ice3);
-
 }
 
 /* =======================================================
@@ -504,43 +371,29 @@ body.drawer-open #radioDrawer{
 ======================================================= */
 
 .radio-menu{
-
     display:flex;
     flex-direction:column;
-
     gap:12px;
-
 }
 
 .radio-menu-item{
-
     display:flex;
-
     align-items:center;
-
     gap:12px;
 
     padding:16px 18px;
-
     border-radius:18px;
 
     background:var(--glass);
-
     border:1px solid rgba(255,255,255,.05);
 
     cursor:pointer;
-
     transition:.25s;
-
 }
 
 .radio-menu-item:hover{
-
     transform:translateX(-4px);
-
-    background:
-        rgba(0,180,216,.12);
-
+    background:rgba(0,180,216,.12);
 }
 
 /* =======================================================
@@ -548,26 +401,17 @@ body.drawer-open #radioDrawer{
 ======================================================= */
 
 #panelContainer{
-
     position:fixed;
-
     inset:0;
-
     display:none;
-
     z-index:3000;
 
-    background:
-        rgba(0,0,0,.55);
-
+    background:rgba(0,0,0,.55);
     backdrop-filter:blur(20px);
-
 }
 
 body.panel-open #panelContainer{
-
     display:block;
-
 }
 
 /* =======================================================
@@ -580,59 +424,57 @@ body.panel-open #panelContainer{
         width:95vw;
     }
 
-    #playerVisualContainer{
+    #playerBackground{
+        height:300px;
+    }
 
-        width:180px;
-        height:180px;
-
+    #playerVisual{
+        object-fit:contain;
     }
 
     .station-logo{
-
         width:90px;
-
     }
 
     #stationTitle{
-
-        font-size:1.4rem;
-
+        font-size:1.6rem;
     }
 
     #stationTagline{
-
         font-size:.75rem;
-
     }
 
     #nowPlaying{
-
         font-size:1rem;
+    }
 
+    .player-controls{
+        gap:25px;
+    }
+
+    #playPauseBtn{
+        width:65px;
+        height:65px;
+    }
+
+    #volumeBtn{
+        width:55px;
+        height:55px;
     }
 
     #puffMenu{
-
         width:160px;
         height:160px;
-
         right:-45px;
         bottom:-45px;
-
     }
 
     #radioDrawer{
-
         width:100vw;
-
         right:-100vw;
-
     }
 
     body.drawer-open #radioDrawer{
-
         right:0;
-
     }
-
 }
