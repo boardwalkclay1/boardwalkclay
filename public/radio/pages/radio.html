@@ -22,39 +22,46 @@
 
 <body>
 
-<!-- Fullscreen Background Fade -->
-<div id="bgCycle"></div>
+<!-- Background Image (faded) -->
+<div id="bgCycle">
+    <img src="/radio/img/backgrounds/default.jpg" alt="Background">
+</div>
 
 <div id="app">
 
     <main id="radioStage">
 
-        <!-- Logo Only -->
+        <!-- Logo -->
         <img
             src="/img/brw-logo.png"
-            alt="Boardwalk Skate Radio"
-            class="station-logo">
+            class="station-logo"
+            alt="BSR Logo">
 
-        <!-- Player Visual -->
+        <!-- Foreground Visual Player (JS flips images here) -->
         <img
-            id="playerVisual"
+            id="visualPlayer"
             src=""
-            alt="Player Visual">
+            alt="Visual Player">
 
-        <!-- Live365 Player -->
-        <div id="livePlayer">
-            <iframe
-                src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
-                width="100%"
-                height="220"
-                frameborder="0">
-            </iframe>
-        </div>
+        <!-- Wide Player Bar -->
+        <div id="widePlayerBar">
 
-        <!-- Player Controls -->
-        <div class="player-controls">
-            <button id="playPauseBtn" class="player-btn paused"></button>
+            <!-- Volume -->
             <button id="volumeBtn" class="player-btn"></button>
+
+            <!-- Live365 Embed -->
+            <div id="livePlayer">
+                <iframe
+                    src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
+                    width="100%"
+                    height="120"
+                    frameborder="0">
+                </iframe>
+            </div>
+
+            <!-- Play/Pause -->
+            <button id="playPauseBtn" class="player-btn paused"></button>
+
         </div>
 
     </main>
@@ -76,3 +83,35 @@
 
 </body>
 </html>
+✅ radio.css stays separate
+But it needs one small update so the background image inside HTML fades correctly.
+
+Here is the updated background section only (the rest of your CSS stays exactly the same):
+
+Css
+
+Copy
+/* BACKGROUND FADE */
+
+#bgCycle{
+    position:fixed;
+    inset:0;
+    z-index:-1;
+    overflow:hidden;
+}
+
+#bgCycle img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    animation:bgFade 12s infinite;
+    opacity:1;
+}
+
+@keyframes bgFade{
+    0%{opacity:0;}
+    10%{opacity:1;}
+    40%{opacity:1;}
+    50%{opacity:0;}
+    100%{opacity:0;}
+}
