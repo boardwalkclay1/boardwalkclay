@@ -7,75 +7,7 @@
 
 <title>Boardwalk Skate Radio | BSR</title>
 
-<meta
-    name="description"
-    content="Boardwalk Skate Radio. The World's Skate Radio Station.">
-
-<meta
-    name="theme-color"
-    content="#00b4d8">
-
-<link
-    rel="manifest"
-    href="/radio/manifest.json">
-
-<!-- Open Graph -->
-
-<meta
-    property="og:site_name"
-    content="Boardwalk Skate Radio">
-
-<meta
-    property="og:title"
-    content="Boardwalk Skate Radio | BSR">
-
-<meta
-    property="og:description"
-    content="The World's Skate Radio Station">
-
-<meta
-    property="og:type"
-    content="website">
-
-<meta
-    property="og:url"
-    content="https://boardwalkclay.party/radio/">
-
-<meta
-    property="og:image"
-    content="https://boardwalkclay.party/img/brw-logo.png">
-
-<meta
-    property="og:image:width"
-    content="1200">
-
-<meta
-    property="og:image:height"
-    content="630">
-
-<meta
-    property="og:image:alt"
-    content="Boardwalk Skate Radio">
-
-<!-- Twitter -->
-
-<meta
-    name="twitter:card"
-    content="summary_large_image">
-
-<meta
-    name="twitter:title"
-    content="Boardwalk Skate Radio | BSR">
-
-<meta
-    name="twitter:description"
-    content="The World's Skate Radio Station">
-
-<meta
-    name="twitter:image"
-    content="https://boardwalkclay.party/img/brw-logo.png">
-
-<!-- Fonts -->
+<link rel="manifest" href="/radio/manifest.json">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -84,147 +16,53 @@
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet">
 
-<!-- Styles -->
-
-<link
-    rel="stylesheet"
-    href="/radio/css/radio.css">
+<link rel="stylesheet" href="/radio/css/radio.css">
 
 </head>
 
 <body>
 
-<div id="app">
+<!-- Fullscreen Background Fade -->
+<div id="bgCycle"></div>
 
-    <!-- Main Radio Experience -->
+<div id="app">
 
     <main id="radioStage">
 
-        <!-- BSR Logo -->
-
+        <!-- Logo Only -->
         <img
             src="/img/brw-logo.png"
             alt="Boardwalk Skate Radio"
             class="station-logo">
 
-        <!-- Dynamic Visual
-             Controlled by:
-             /radio/js/modules/structure/player-visuals.js
-        -->
+        <!-- Player Visual -->
+        <img
+            id="playerVisual"
+            src=""
+            alt="Player Visual">
 
-        <div id="playerVisualContainer">
-
-            <img
-                id="playerVisual"
-                src=""
-                alt="Current Player Visual">
-
-        </div>
-
-        <!-- Live Indicator -->
-
-        <div class="live-status">
-
-            <span class="live-dot"></span>
-
-            LIVE
-
-        </div>
-
-        <!-- Station Title -->
-
-        <div id="stationTitle">
-
-            BOARDWALK SKATE RADIO
-
-        </div>
-
-        <div id="stationTagline">
-
-            THE WORLD'S SKATE RADIO STATION
-
-        </div>
-
-        <!-- Song Data -->
-
-        <div id="nowPlaying">
-
-            Loading Current Song...
-
-        </div>
-
-        <div id="currentShow">
-
-            BSR Live Broadcast
-
-        </div>
-
-        <!-- Live Stream -->
-
-        <div id="livePlayer">
-
-            <iframe
-                src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
-                width="100%"
-                height="220"
-                frameborder="0">
-
-            </iframe>
-
+        <!-- Player Controls -->
+        <div class="player-controls">
+            <button id="playPauseBtn" class="player-btn paused"></button>
+            <button id="volumeBtn" class="player-btn"></button>
         </div>
 
     </main>
 
-    <!-- Puff Menu -->
-
-    <button
-        id="puffMenu"
-        aria-label="Open BSR Menu">
-
-        <img
-            src="/radio/img/puffy/puffy-puff.jpg"
-            alt="Open Menu">
-
+    <!-- Menu Icon Bottom Right -->
+    <button id="puffMenu">
+        <img src="/radio/img/puffy/puffy-puff.jpg" alt="Menu">
     </button>
 
     <!-- Drawer -->
+    <aside id="radioDrawer"></aside>
 
-    <aside id="radioDrawer">
-
-        <div class="drawer-header">
-
-            <img
-                src="/img/brw-logo.png"
-                alt="Boardwalk Skate Radio">
-
-            <h2>
-                Boardwalk Skate Radio
-            </h2>
-
-            <p>
-                The World's Skate Radio Station
-            </p>
-
-        </div>
-
-        <!-- radio-menu.js injects content here -->
-
-        <div id="radioMenuContent"></div>
-
-    </aside>
-
-    <!-- SPA Panel Area -->
-
+    <!-- SPA Panels -->
     <section id="panelContainer"></section>
 
 </div>
 
-<!-- Main Application -->
-
-<script
-    type="module"
-    src="/radio/js/radio.js">
-</script>
+<script type="module" src="/radio/js/radio.js"></script>
 
 </body>
 </html>
