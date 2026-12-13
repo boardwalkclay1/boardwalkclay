@@ -40,6 +40,9 @@
         <!-- Wide Player Bar -->
         <div id="widePlayerBar">
 
+            <!-- Visual Player CONTAINER (no image) -->
+            <div id="visualPlayer"></div>
+
             <!-- Volume -->
             <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
 
@@ -78,23 +81,3 @@
 
 </body>
 </html>
-✅ CSS you need for 50% background
-Make sure this is in radio.css:
-
-Css
-
-Copy
-#bgCycle{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-}
-
-#bgCycle img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    opacity:.5; /* 50% visible */
-    animation:none; /* stop fading it out */
-}
