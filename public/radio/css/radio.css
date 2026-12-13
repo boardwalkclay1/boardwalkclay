@@ -29,7 +29,6 @@ html,body{
     overflow:hidden;
     font-family:'Outfit',sans-serif;
 
-    /* ONE background — always visible */
     background:#000 url('/radio/img/puffy/music-is-freedom.jpg')
         center / cover no-repeat fixed;
 }
@@ -74,19 +73,22 @@ body::before{
     filter:drop-shadow(0 0 35px var(--ice));
 }
 
-/* FOREGROUND VISUAL PLAYER — NOW A CONTAINER ONLY */
+/* VISUAL PLAYER — CONTAINER ONLY */
 
 #visualPlayer{
     position:absolute;
     inset:0;
     width:100%;
     height:100%;
-
-    /* IMPORTANT: remove image behavior */
     pointer-events:none;
-
-    /* Keep it behind buttons but inside the bar */
     z-index:0;
+}
+
+#visualPlayer img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    pointer-events:none;
 }
 
 /* Rotation class applied by JS */
@@ -127,7 +129,7 @@ body::before{
 
 .player-btn{
     position:relative;
-    z-index:1;
+    z-index:2;
     flex-shrink:0;
     width:90px;
     height:90px;
@@ -159,11 +161,11 @@ body::before{
     background-image:url('/radio/img/icons/skate-volume.jpg');
 }
 
-/* LIVE365 EMBED */
+/* LIVE365 EMBED — SONG ONLY */
 
 #livePlayer{
     position:relative;
-    z-index:1;
+    z-index:2;
     flex:1;
     min-width:0;
     padding:0 20px;
@@ -171,7 +173,10 @@ body::before{
 
 #livePlayer iframe{
     display:block;
+    width:100%;
+    height:100%;
     border:0;
+    opacity:0.5; /* 50% transparent */
 }
 
 /* MENU ICON BOTTOM RIGHT */
