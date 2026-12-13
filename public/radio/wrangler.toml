@@ -15,8 +15,4 @@ service = "boardwalk-clay-api"
 
 [vars]
 APP_NAME = "Boardwalk Skate Radio"
-
-CHAT_ENABLED = "true"
 RADIO_ENABLED = "true"
-TICKETS_ENABLED = "true"
-COACHING_ENABLED = "true"
