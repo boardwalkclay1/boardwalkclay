@@ -1,29 +1,29 @@
 import loadPlayerVisual from "/radio/js/modules/structure/player-visuals.js";
 import RadioMenu from "/radio/js/modules/structure/radio-menu.js";
 
-import navigation from "./modules/navigation.js"; // remove if not needed
+import navigation from "./modules/navigation.js"; // optional
 
 const radio = {
 
     version: "2.0.0",
 
     modules: {
-        navigation,      // remove if not needed
+        navigation,
         loadPlayerVisual,
         RadioMenu
     },
 
     async init() {
 
-        // If you still want SPA navigation, keep this:
+        // SPA navigation (only if you actually use it)
         if (navigation?.init) {
             await navigation.init();
         }
 
-        // Foreground visual flipper
+        // Load foreground visuals (the small images around the player)
         await loadPlayerVisual();
 
-        // Menu UI (drawer + puff menu)
+        // Initialize menu UI
         new RadioMenu();
 
         console.log("Boardwalk Visual System Ready");
