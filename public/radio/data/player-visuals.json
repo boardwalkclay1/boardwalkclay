@@ -18,12 +18,12 @@
     },
 
     "visual4": {
-      "src": "/radio/img/player/visual4.png",
+      "src": "/radio/img/puffy/puff-listen.jpg",
       "rotate": false
     },
 
     "visual5": {
-      "src": "/radio/img/puff/puffy-puff.jpg",
+      "src": "/radio/img/puffy/puffy-puff.jpg",
       "rotate": false
     }
   }
