@@ -3,13 +3,26 @@ export async function loadPlayerVisual() {
         const response = await fetch('/radio/data/player-visuals.json');
         const config = await response.json();
 
-        const active = config.visuals[config.active];
+        if (!config?.visuals || config.visuals.length === 0) {
+            console.error("Player visual failed: No visuals in JSON");
+            return;
+        }
 
-        const img = document.getElementById('playerVisual');
+        const active = config.visuals[config.active];
+        if (!active) {
+            console.error("Player visual failed: Active index invalid");
+            return;
+        }
+
+        const img = document.getElementById('visualPlayer');
+        if (!img) {
+            console.error("Player visual failed: #visualPlayer not found");
+            return;
+        }
+
         img.src = active.src;
 
         img.classList.remove('player-rotate');
-
         if (active.rotate) {
             img.classList.add('player-rotate');
         }
@@ -19,5 +32,4 @@ export async function loadPlayerVisual() {
     }
 }
 
-// Correct default export
 export default loadPlayerVisual;
