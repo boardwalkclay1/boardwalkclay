@@ -28,32 +28,7 @@ html,body{
     height:100%;
     overflow:hidden;
     font-family:'Outfit',sans-serif;
-    background:#000;
-}
-
-/* BACKGROUND IMAGE (HTML controlled) */
-
-#bgCycle{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-}
-
-#bgCycle img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    animation:bgFade 12s infinite;
-    opacity:1;
-}
-
-@keyframes bgFade{
-    0%{ opacity:0; }
-    10%{ opacity:1; }
-    40%{ opacity:1; }
-    50%{ opacity:0; }
-    100%{ opacity:0; }
+    background:#000 url('/radio/img/puffy/music-is-freedom.jpg') center / cover no-repeat fixed;
 }
 
 /* SCRATCH TEXTURE */
@@ -72,13 +47,6 @@ body::before{
             rgba(255,255,255,.03) 190px,
             transparent 200px
         );
-
-    animation:skateFlow 35s linear infinite;
-}
-
-@keyframes skateFlow{
-    from{ transform:translateX(0); }
-    to{ transform:translateX(800px); }
 }
 
 /* MAIN CENTERED AREA */
@@ -106,11 +74,12 @@ body::before{
 /* FOREGROUND VISUAL PLAYER (JSON-driven) */
 
 #visualPlayer{
-    width:min(380px,55vw);
-    height:min(380px,55vw);
-    object-fit:contain;
-    filter:drop-shadow(0 0 40px rgba(0,180,216,.45));
-    transition:transform 1.5s linear;
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    pointer-events:none;
 }
 
 /* Rotation class applied by JS */
@@ -127,13 +96,16 @@ body::before{
 /* WIDE PLAYER BAR */
 
 #widePlayerBar{
+    position:relative;
     width:90vw;
     max-width:1200px;
-    height:140px;
+    height:min(400px,50vh);
+    min-height:160px;
+    overflow:hidden;
 
     display:flex;
     justify-content:space-between;
-    align-items:center;
+    align-items:flex-end;
 
     background:rgba(0,0,0,.55);
     backdrop-filter:blur(20px);
@@ -147,6 +119,9 @@ body::before{
 /* PLAYER BUTTONS */
 
 .player-btn{
+    position:relative;
+    z-index:1;
+    flex-shrink:0;
     width:90px;
     height:90px;
 
@@ -180,8 +155,16 @@ body::before{
 /* LIVE365 EMBED */
 
 #livePlayer{
+    position:relative;
+    z-index:1;
     flex:1;
+    min-width:0;
     padding:0 20px;
+}
+
+#livePlayer iframe{
+    display:block;
+    border:0;
 }
 
 /* MENU ICON BOTTOM RIGHT */
@@ -263,13 +246,7 @@ body.panel-open #panelContainer{
         width:180px;
     }
 
-    #visualPlayer{
-        width:260px;
-        height:260px;
-    }
-
     #widePlayerBar{
-        height:120px;
         padding:15px 20px;
     }
 
@@ -297,5 +274,19 @@ body.panel-open #panelContainer{
 
     body.drawer-open #radioDrawer{
         right:0;
+    }
+}
+
+@media(max-width:480px){
+    #widePlayerBar{
+        padding:10px;
+    }
+
+    .player-btn{
+        display:none;
+    }
+
+    #livePlayer{
+        padding:0;
     }
 }
