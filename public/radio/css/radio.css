@@ -125,7 +125,7 @@ body::before{
     box-shadow:0 0 40px rgba(0,180,216,.35);
 }
 
-/* PLAYER BUTTONS */
+/* PLAYER BUTTONS — FIXED TO SHOW TRANSPARENT ICONS ONLY */
 
 .player-btn{
     position:relative;
@@ -134,7 +134,8 @@ body::before{
     width:90px;
     height:90px;
 
-    background-size:cover;
+    background-color:transparent !important; /* remove white box */
+    background-size:contain;                 /* show icon properly */
     background-position:center;
     background-repeat:no-repeat;
 
@@ -149,6 +150,8 @@ body::before{
     transform:scale(1.1);
 }
 
+/* PLAY / PAUSE ICONS */
+
 #playPauseBtn.playing{
     background-image:url('/radio/img/icons/pause.png');
 }
@@ -156,6 +159,8 @@ body::before{
 #playPauseBtn.paused{
     background-image:url('/radio/img/icons/play.png');
 }
+
+/* VOLUME ICON */
 
 #volumeBtn{
     background-image:url('/radio/img/icons/skate-volume.jpg');
@@ -176,7 +181,7 @@ body::before{
     width:100%;
     height:100%;
     border:0;
-    opacity:0.5; /* 50% transparent */
+    opacity:0.5;
 }
 
 /* MENU ICON BOTTOM RIGHT */
