@@ -1,6 +1,6 @@
 export async function loadPlayerVisual() {
     try {
-        const response = await fetch('/radio/data/player-visual.json');
+        const response = await fetch('/radio/data/player-visuals.json');
         const config = await response.json();
 
         const active = config.visuals[config.active];
