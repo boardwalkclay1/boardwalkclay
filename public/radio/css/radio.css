@@ -103,13 +103,25 @@ body::before{
     filter:drop-shadow(0 0 35px var(--ice));
 }
 
-/* FOREGROUND VISUAL PLAYER (JS flips images here) */
+/* FOREGROUND VISUAL PLAYER (JSON-driven) */
 
 #visualPlayer{
     width:min(380px,55vw);
     height:min(380px,55vw);
     object-fit:contain;
     filter:drop-shadow(0 0 40px rgba(0,180,216,.45));
+    transition:transform 1.5s linear;
+}
+
+/* Rotation class applied by JS */
+
+.player-rotate{
+    animation:spin 12s linear infinite;
+}
+
+@keyframes spin{
+    from{ transform:rotate(0deg); }
+    to{ transform:rotate(360deg); }
 }
 
 /* WIDE PLAYER BAR */
