@@ -1,5 +1,5 @@
 /* =======================================================
-   BOARDWALK SKATE RADIO — FULLSCREEN SKATE THEME
+   BOARDWALK SKATE RADIO — FULLSCREEN SKATE THEME (FIXED)
 ======================================================= */
 
 :root{
@@ -73,7 +73,7 @@ body::before{
     filter:drop-shadow(0 0 35px var(--ice));
 }
 
-/* VISUAL PLAYER — CONTAINER ONLY */
+/* VISUAL PLAYER */
 
 #visualPlayer{
     position:absolute;
@@ -91,8 +91,6 @@ body::before{
     pointer-events:none;
 }
 
-/* Rotation class applied by JS */
-
 .player-rotate{
     animation:spin 12s linear infinite;
 }
@@ -102,7 +100,7 @@ body::before{
     to{ transform:rotate(360deg); }
 }
 
-/* WIDE PLAYER BAR */
+/* WIDE PLAYER BAR — LIFTED UPWARD */
 
 #widePlayerBar{
     position:relative;
@@ -110,11 +108,10 @@ body::before{
     max-width:1200px;
     height:min(400px,50vh);
     min-height:160px;
-    overflow:hidden;
 
     display:flex;
     justify-content:space-between;
-    align-items:flex-end;
+    align-items:center;
 
     background:rgba(0,0,0,.55);
     backdrop-filter:blur(20px);
@@ -123,19 +120,22 @@ body::before{
     padding:20px 30px;
 
     box-shadow:0 0 40px rgba(0,180,216,.35);
+
+    transform:translateY(-25px); /* lifted ~1 inch */
 }
 
-/* PLAYER BUTTONS — FIXED TO SHOW TRANSPARENT ICONS ONLY */
+/* PLAYER BUTTONS */
 
 .player-btn{
     position:relative;
     z-index:2;
     flex-shrink:0;
+
     width:90px;
     height:90px;
 
-    background-color:transparent !important; /* remove white box */
-    background-size:contain;                 /* show icon properly */
+    background-color:transparent !important;
+    background-size:contain;
     background-position:center;
     background-repeat:no-repeat;
 
@@ -152,6 +152,10 @@ body::before{
 
 /* PLAY / PAUSE ICONS */
 
+#playPauseBtn{
+    background-image:url('/radio/img/puffy/playbutton.jpg');
+}
+
 #playPauseBtn.playing{
     background-image:url('/radio/img/Neon Rollerblade Pause Icon.png');
 }
@@ -166,7 +170,7 @@ body::before{
     background-image:url('/radio/img/icons/skate-volume.jpg');
 }
 
-/* LIVE365 EMBED — SONG ONLY */
+/* LIVE365 EMBED — FIXED HEIGHT */
 
 #livePlayer{
     position:relative;
@@ -179,12 +183,12 @@ body::before{
 #livePlayer iframe{
     display:block;
     width:100%;
-    height:100%;
+    height:80px; /* reduced height so buttons sit higher */
     border:0;
     opacity:0.5;
 }
 
-/* MENU ICON BOTTOM RIGHT */
+/* MENU ICON */
 
 #puffMenu{
     position:fixed;
@@ -255,7 +259,7 @@ body.panel-open #panelContainer{
     display:block;
 }
 
-/* MOBILE */
+/* MOBILE — FIXED */
 
 @media(max-width:768px){
 
@@ -295,12 +299,15 @@ body.panel-open #panelContainer{
 }
 
 @media(max-width:480px){
+
     #widePlayerBar{
         padding:10px;
     }
 
+    /* Buttons stay visible */
     .player-btn{
-        display:none;
+        width:55px;
+        height:55px;
     }
 
     #livePlayer{
