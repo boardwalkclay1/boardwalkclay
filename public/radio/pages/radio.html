@@ -1,59 +1,68 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
+ 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
+ 
 <title>Boardwalk Skate Radio | BSR</title>
-
+ 
 <link rel="manifest" href="/radio/manifest.json">
-
+ 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
+ 
 <link
     href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap"
     rel="stylesheet">
-
+ 
 <link rel="stylesheet" href="/radio/css/radio.css">
-
+<link rel="stylesheet" href="/radio/css/radio-videos.css">
+ 
 </head>
-
+ 
 <body>
-
+ 
 <!-- Background Image -->
 <div id="bgCycle">
     <img src="/radio/img/puffy/music-is-freedom.jpg" alt="">
 </div>
-
+ 
 <div id="app">
-
+ 
     <main id="radioStage">
-
+ 
         <!-- TOP CONTROLS: LOGO + BUTTONS -->
         <div id="topControls">
-
+ 
             <!-- Volume Button -->
-            <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
-
+            <button
+                id="volumeBtn"
+                class="player-btn"
+                aria-label="Volume">
+            </button>
+ 
             <!-- Logo -->
             <img
                 src="/radio/img/logos/longboard-radio.jpg"
                 class="station-logo"
                 alt="BSR Logo">
-
+ 
             <!-- Play/Pause Button -->
-            <button id="playPauseBtn" class="player-btn paused" aria-label="Play or pause"></button>
-
+            <button
+                id="playPauseBtn"
+                class="player-btn paused"
+                aria-label="Play or pause">
+            </button>
+ 
         </div>
-
-        <!-- Wide Player Bar (Filled Frame) -->
+ 
+        <!-- Wide Player Bar -->
         <div id="widePlayerBar">
-
-            <!-- Visual Player (rotating image added by JS) -->
+ 
+            <!-- Video Visual Player -->
             <div id="visualPlayer"></div>
-
+ 
             <!-- Live365 Embed -->
             <div id="livePlayer">
                 <iframe
@@ -64,25 +73,20 @@
                     frameborder="0">
                 </iframe>
             </div>
-
+ 
         </div>
-
+ 
     </main>
-
-    <!-- Menu Icon Bottom Right -->
-    <button id="puffMenu">
-        <img src="/radio/img/puffy/puffy-puff.jpg" alt="Menu">
-    </button>
-
-    <!-- Drawer -->
-    <aside id="radioDrawer"></aside>
-
+ 
     <!-- SPA Panels -->
     <section id="panelContainer"></section>
-
+ 
 </div>
-
+ 
+<!-- RADIO SCRIPTS -->
 <script type="module" src="/radio/js/radio.js"></script>
-
+<script type="module" src="/radio/js/radio-menu.js"></script>
+<script type="module" src="/radio/js/radio-videos.js"></script>
+ 
 </body>
 </html>
