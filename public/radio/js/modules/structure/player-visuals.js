@@ -1,31 +1,33 @@
 export async function loadPlayerVisual() {
     try {
+        // All small foreground visuals
+        const slots = document.querySelectorAll('.visual-slot');
+
+        if (!slots.length) {
+            console.warn("Player visuals skipped: no .visual-slot elements found");
+            return;
+        }
+
         const response = await fetch('/radio/data/player-visuals.json');
         const config = await response.json();
 
-        if (!config?.visuals || config.visuals.length === 0) {
-            console.error("Player visual failed: No visuals in JSON");
-            return;
-        }
+        const activeKey = config.active;
+        const active = config.visuals[activeKey];
 
-        const active = config.visuals[config.active];
         if (!active) {
-            console.error("Player visual failed: Active index invalid");
+            console.error("Player visual failed: Active visual missing");
             return;
         }
 
-        const img = document.getElementById('visualPlayer');
-        if (!img) {
-            console.error("Player visual failed: #visualPlayer not found");
-            return;
-        }
+        // Apply active visual to all slots
+        slots.forEach(slot => {
+            slot.src = active.src;
 
-        img.src = active.src;
-
-        img.classList.remove('player-rotate');
-        if (active.rotate) {
-            img.classList.add('player-rotate');
-        }
+            slot.classList.remove('player-rotate');
+            if (active.rotate) {
+                slot.classList.add('player-rotate');
+            }
+        });
 
     } catch (err) {
         console.error('Player visual failed:', err);
