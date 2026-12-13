@@ -1,34 +1,37 @@
 export async function loadPlayerVisual() {
     try {
-        // All small foreground visuals
-        const slots = document.querySelectorAll('.visual-slot');
-
-        if (!slots.length) {
-            console.warn("Player visuals skipped: no .visual-slot elements found");
+        const player = document.getElementById('visualPlayer');
+        if (!player) {
+            console.error('Player visual failed: #visualPlayer not found');
             return;
         }
 
         const response = await fetch('/radio/data/player-visuals.json');
+        if (!response.ok) {
+            throw new Error(`Visuals request failed: ${response.status}`);
+        }
         const config = await response.json();
+        const entries = Object.entries(config.visuals);
+        let index = entries.findIndex(([key]) => key === config.active);
 
-        const activeKey = config.active;
-        const active = config.visuals[activeKey];
-
-        if (!active) {
-            console.error("Player visual failed: Active visual missing");
+        if (index === -1 || entries.some(([, visual]) => !visual || typeof visual.src !== 'string' || !visual.src.trim())) {
+            console.error('Player visual failed: invalid visuals or active visual');
             return;
         }
 
-        // Apply active visual to all slots
-        slots.forEach(slot => {
-            slot.src = active.src;
+        const showVisual = () => {
+            const visual = entries[index][1];
+            player.src = visual.src;
+            player.classList.toggle('player-rotate', visual.rotate === true);
+        };
 
-            slot.classList.remove('player-rotate');
-            if (active.rotate) {
-                slot.classList.add('player-rotate');
-            }
-        });
-
+        showVisual();
+        if (entries.length > 1) {
+            window.setInterval(() => {
+                index = (index + 1) % entries.length;
+                showVisual();
+            }, 12000);
+        }
     } catch (err) {
         console.error('Player visual failed:', err);
     }
