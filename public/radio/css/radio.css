@@ -1,5 +1,5 @@
 /* =======================================================
-   BOARDWALK SKATE RADIO — FULLSCREEN SKATE THEME (FIXED)
+   BOARDWALK SKATE RADIO — FULLSCREEN SKATE THEME (FINAL)
 ======================================================= */
 
 :root{
@@ -62,7 +62,7 @@ body::before{
     justify-content:center;
     align-items:center;
 
-    gap:30px;
+    gap:40px;
     z-index:10;
 }
 
@@ -71,6 +71,59 @@ body::before{
 .station-logo{
     width:min(260px,40vw);
     filter:drop-shadow(0 0 35px var(--ice));
+}
+
+/* BUTTONS LEFT + RIGHT OF LOGO */
+
+#radioStage{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+}
+
+#topControls{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:center;
+    gap:40px;
+}
+
+/* PLAYER BUTTONS — ALWAYS TRANSPARENT */
+
+.player-btn{
+    width:90px;
+    height:90px;
+
+    background-color:transparent !important;
+    background-image:none !important;
+    background-size:contain;
+    background-position:center;
+    background-repeat:no-repeat;
+
+    border:none;
+    cursor:pointer;
+
+    filter:drop-shadow(0 0 25px rgba(0,180,216,.45));
+    transition:.25s;
+}
+
+.player-btn:hover{
+    transform:scale(1.1);
+}
+
+/* ICONS */
+
+#volumeBtn{
+    background-image:url('/radio/img/icons/skate-volume.jpg') !important;
+}
+
+#playPauseBtn{
+    background-image:url('/radio/img/puffy/playbutton.jpg') !important;
+}
+
+#playPauseBtn.playing{
+    background-image:url('/radio/img/Neon Rollerblade Pause Icon.png') !important;
 }
 
 /* VISUAL PLAYER */
@@ -88,8 +141,9 @@ body::before{
     width:100%;
     height:100%;
     object-fit:cover;
-    pointer-events:none;
 }
+
+/* ROTATION */
 
 .player-rotate{
     animation:spin 12s linear infinite;
@@ -106,11 +160,10 @@ body::before{
     position:relative;
     width:90vw;
     max-width:1200px;
-    height:min(400px,50vh);
     min-height:160px;
 
     display:flex;
-    justify-content:space-between;
+    justify-content:center;
     align-items:center;
 
     background:rgba(0,0,0,.55);
@@ -121,69 +174,19 @@ body::before{
 
     box-shadow:0 0 40px rgba(0,180,216,.35);
 
-    transform:translateY(-25px); /* lifted ~1 inch */
-}
-
-/* PLAYER BUTTONS */
-
-.player-btn{
-    position:relative;
-    z-index:2;
-    flex-shrink:0;
-
-    width:90px;
-    height:90px;
-
-    background-color:transparent !important;
-    background-size:contain;
-    background-position:center;
-    background-repeat:no-repeat;
-
-    border:none;
-    cursor:pointer;
-
-    filter:drop-shadow(0 0 25px rgba(0,180,216,.45));
-    transition:.25s;
-}
-
-.player-btn:hover{
-    transform:scale(1.1);
-}
-
-/* PLAY / PAUSE ICONS */
-
-#playPauseBtn{
-    background-image:url('/radio/img/puffy/playbutton.jpg');
-}
-
-#playPauseBtn.playing{
-    background-image:url('/radio/img/Neon Rollerblade Pause Icon.png');
-}
-
-#playPauseBtn.paused{
-    background-image:url('/radio/img/puffy/playbutton.jpg');
-}
-
-/* VOLUME ICON */
-
-#volumeBtn{
-    background-image:url('/radio/img/icons/skate-volume.jpg');
+    transform:translateY(-25px);
 }
 
 /* LIVE365 EMBED — FIXED HEIGHT */
 
 #livePlayer{
-    position:relative;
-    z-index:2;
     flex:1;
-    min-width:0;
     padding:0 20px;
 }
 
 #livePlayer iframe{
-    display:block;
     width:100%;
-    height:80px; /* reduced height so buttons sit higher */
+    height:80px;
     border:0;
     opacity:0.5;
 }
@@ -228,8 +231,6 @@ body::before{
     width:400px;
     height:100vh;
 
-    z-index:4500;
-
     background:rgba(10,15,26,.96);
     backdrop-filter:blur(30px);
 
@@ -237,6 +238,7 @@ body::before{
 
     transition:.35s ease;
     overflow-y:auto;
+    z-index:4500;
 }
 
 body.drawer-open #radioDrawer{
@@ -249,17 +251,16 @@ body.drawer-open #radioDrawer{
     position:fixed;
     inset:0;
     display:none;
-    z-index:3000;
-
     background:rgba(0,0,0,.55);
     backdrop-filter:blur(20px);
+    z-index:3000;
 }
 
 body.panel-open #panelContainer{
     display:block;
 }
 
-/* MOBILE — FIXED */
+/* MOBILE FIXES */
 
 @media(max-width:768px){
 
@@ -267,18 +268,13 @@ body.panel-open #panelContainer{
         width:180px;
     }
 
-    #widePlayerBar{
-        padding:15px 20px;
-    }
-
     .player-btn{
         width:70px;
         height:70px;
     }
 
-    #volumeBtn{
-        width:60px;
-        height:60px;
+    #widePlayerBar{
+        padding:15px 20px;
     }
 
     #puffMenu{
@@ -292,22 +288,17 @@ body.panel-open #panelContainer{
         width:100vw;
         right:-100vw;
     }
-
-    body.drawer-open #radioDrawer{
-        right:0;
-    }
 }
 
 @media(max-width:480px){
 
-    #widePlayerBar{
-        padding:10px;
-    }
-
-    /* Buttons stay visible */
     .player-btn{
         width:55px;
         height:55px;
+    }
+
+    #widePlayerBar{
+        padding:10px;
     }
 
     #livePlayer{
