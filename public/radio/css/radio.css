@@ -157,7 +157,7 @@ body::before{
 }
 
 #playPauseBtn.paused{
-    background-image:url('/radio/img/icons/play.png');
+    background-image:url('/radio/img/puffy/playbutton.jpg');
 }
 
 /* VOLUME ICON */
