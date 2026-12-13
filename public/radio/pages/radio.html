@@ -31,20 +31,28 @@
 
     <main id="radioStage">
 
-        <!-- Logo -->
-        <img
-            src="/radio/img/logos/longboard-radio.jpg"
-            class="station-logo"
-            alt="BSR Logo">
+        <!-- TOP CONTROLS: LOGO + BUTTONS -->
+        <div id="topControls">
 
-        <!-- Wide Player Bar -->
+            <!-- Volume Button -->
+            <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
+
+            <!-- Logo -->
+            <img
+                src="/radio/img/logos/longboard-radio.jpg"
+                class="station-logo"
+                alt="BSR Logo">
+
+            <!-- Play/Pause Button -->
+            <button id="playPauseBtn" class="player-btn paused" aria-label="Play or pause"></button>
+
+        </div>
+
+        <!-- Wide Player Bar (Filled Frame) -->
         <div id="widePlayerBar">
 
-            <!-- Visual Player CONTAINER (no image) -->
+            <!-- Visual Player (rotating image added by JS) -->
             <div id="visualPlayer"></div>
-
-            <!-- Volume -->
-            <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
 
             <!-- Live365 Embed -->
             <div id="livePlayer">
@@ -56,9 +64,6 @@
                     frameborder="0">
                 </iframe>
             </div>
-
-            <!-- Play/Pause -->
-            <button id="playPauseBtn" class="player-btn paused" aria-label="Play or pause"></button>
 
         </div>
 
