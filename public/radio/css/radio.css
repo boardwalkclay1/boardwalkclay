@@ -1,28 +1,14 @@
 /* =======================================================
    BOARDWALK SKATE RADIO
-   COMPLETE RADIO STYLESHEET
 ======================================================= */
-
-/* ==============================
-   VARIABLES
-============================== */
 
 :root {
     --ice: #00b4d8;
     --skate-pink: #ff4dc4;
-    --border: rgba(255, 255, 255, 0.08);
-
-    --radio-black: #000000;
-    --radio-dark: #0a0f1a;
-    --radio-white: #ffffff;
-
-    --menu-width: 400px;
-    --menu-speed: 0.35s;
+    --border: rgba(255,255,255,.08);
 }
 
-/* ==============================
-   RESET
-============================== */
+/* RESET */
 
 * {
     margin: 0;
@@ -30,1033 +16,242 @@
     box-sizing: border-box;
 }
 
-html,
-body {
+html, body {
     width: 100%;
     height: 100%;
-
     overflow: hidden;
-
     font-family: 'Outfit', sans-serif;
-
-    background:
-        #000 url('/radio/img/puffy/music-is-freedom.jpg')
+    background: #000 url('/radio/img/puffy/music-is-freedom.jpg')
         center / cover no-repeat fixed;
 }
 
-button,
-a {
-    -webkit-tap-highlight-color: transparent;
-}
-
-button {
-    font-family: inherit;
-}
-
-button:focus-visible,
-a:focus-visible {
-    outline: 3px solid var(--ice);
-    outline-offset: 4px;
-}
-
-/* ==============================
-   SCRATCH TEXTURE
-============================== */
+/* SCRATCH TEXTURE */
 
 body::before {
     content: '';
-
     position: fixed;
     inset: 0;
-
     pointer-events: none;
-
-    background:
-        repeating-linear-gradient(
-            115deg,
-            transparent 0px,
-            transparent 180px,
-            rgba(255, 255, 255, 0.03) 190px,
-            transparent 200px
-        );
-
-    z-index: 1;
+    background: repeating-linear-gradient(
+        115deg,
+        transparent 0px,
+        transparent 180px,
+        rgba(255,255,255,.03) 190px,
+        transparent 200px
+    );
 }
 
-/* ==============================
-   MAIN RADIO STAGE
-============================== */
+/* MAIN CENTERED AREA */
 
 #radioStage {
     position: fixed;
     inset: 0;
-
     display: flex;
     flex-direction: column;
-
     justify-content: flex-start;
     align-items: center;
-
     padding-top: 40px;
-    padding-bottom: 140px;
-
     gap: 40px;
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
     z-index: 10;
 }
 
-/* ==============================
-   TOP CONTROLS
-============================== */
+/* TOP BAR */
 
 #topControls {
     display: flex;
     flex-direction: row;
-
     align-items: center;
     justify-content: center;
-
     gap: 40px;
-
     flex-wrap: nowrap;
-
-    max-width: 100%;
 }
 
-/* ==============================
-   STATION LOGO
-============================== */
+/* LOGO */
 
 .station-logo {
-    width: min(260px, 40vw);
-    height: auto;
-
-    object-fit: contain;
-
+    width: min(260px,40vw);
     filter:
         drop-shadow(0 0 25px black)
         drop-shadow(0 0 45px black)
         drop-shadow(0 0 65px black);
 }
 
-/* ==============================
-   PLAYER BUTTONS
-============================== */
+/* PLAYER BUTTONS */
 
 .player-btn {
     width: 90px;
     height: 90px;
-
     flex-shrink: 0 !important;
-
     min-width: 70px;
     min-height: 70px;
-
     background-color: transparent !important;
-
     background-size: contain !important;
     background-position: center !important;
     background-repeat: no-repeat !important;
-
     border: none;
-
     cursor: pointer;
-
     filter:
         drop-shadow(0 0 25px black)
         drop-shadow(0 0 45px black);
-
-    transition:
-        transform 0.25s ease,
-        filter 0.25s ease;
+    transition: .25s;
 }
 
 .player-btn:hover {
     transform: scale(1.1);
 }
 
-.player-btn:active {
-    transform: scale(0.95);
-}
-
-/* ==============================
-   PLAYER ICONS
-============================== */
+/* ICONS */
 
 #volumeBtn {
-    background-image:
-        url('/radio/img/icons/skate-volume.jpg') !important;
+    background-image: url('/radio/img/icons/skate-volume.jpg') !important;
 }
 
 #playPauseBtn {
-    background-image:
-        url('/radio/img/puffy/playbutton.jpg') !important;
+    background-image: url('/radio/img/puffy/playbutton.jpg') !important;
 }
 
 #playPauseBtn.playing {
-    background-image:
-        url('/radio/img/icons/inline-pause.jpg') !important;
+    background-image: url('/radio/img/icons/inline-pause.jpg') !important;
 }
 
-/* ==============================
-   VISUAL PLAYER
-============================== */
+/* VISUAL PLAYER */
 
 #visualPlayer {
     position: absolute;
     inset: 0;
-
     width: 100%;
     height: 100%;
-
     pointer-events: none;
-
     z-index: 0;
 }
 
 #visualPlayer img {
     width: 100%;
     height: 100%;
-
     object-fit: cover;
 }
 
-/* ==============================
-   ROTATION
-============================== */
+/* ROTATION */
 
 .player-rotate {
     animation: spin 12s linear infinite;
 }
 
 @keyframes spin {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
 }
 
-/* ==============================
-   WIDE PLAYER BAR
-============================== */
+/* WIDE PLAYER BAR */
 
 #widePlayerBar {
     position: relative;
-
     width: 90vw;
     max-width: 1200px;
-
     height: 260px;
-
     display: flex;
-
     justify-content: center;
     align-items: center;
-
-    background: rgba(0, 0, 0, 0.65);
-
+    background: rgba(0,0,0,.65);
     backdrop-filter: blur(25px);
-    -webkit-backdrop-filter: blur(25px);
-
     border-radius: 20px;
-
     padding: 20px 30px;
-
     box-shadow:
-        0 0 40px rgba(0, 0, 0, 0.9),
-        0 0 80px rgba(0, 0, 0, 1);
-
+        0 0 40px rgba(0,0,0,.9),
+        0 0 80px rgba(0,0,0,1);
     transform: translateY(-10px);
 }
 
-/* ==============================
-   LIVE365 PLAYER
-============================== */
+/* LIVE365 EMBED */
 
 #livePlayer {
     flex: 1;
-    min-width: 0;
-
     padding: 0 20px;
 }
 
 #livePlayer iframe {
-    display: block;
-
     width: 100%;
     height: 300px;
-
     border: 0;
-
-    opacity: 0.7;
+    opacity: .7;
 }
 
-/* =======================================================
-   RADIO MENU
-======================================================= */
-
-/* ==============================
-   MENU ICON BUTTON
-============================== */
+/* MENU ICON */
 
 #radioMenuBtn {
     position: fixed;
-
     right: 25px;
     bottom: 25px;
-
     width: 110px;
     height: 110px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 0;
-
     border: none;
     border-radius: 50%;
-
     background: transparent;
-
     cursor: pointer;
-
     z-index: 5001;
-
-    transition:
-        transform 0.3s ease,
-        filter 0.3s ease;
+    transition: .3s ease;
 }
 
 #radioMenuBtn:hover {
     transform: scale(1.1);
 }
 
-#radioMenuBtn:active {
-    transform: scale(0.95);
-}
-
 #radioMenuBtn img {
     width: 100%;
     height: 100%;
-
-    display: block;
-
     object-fit: cover;
-
     border-radius: 50%;
-
-    box-shadow:
-        0 0 20px rgba(255, 77, 196, 0.6),
-        0 0 40px var(--skate-pink);
-
-    transition:
-        box-shadow 0.3s ease,
-        transform 0.3s ease;
+    box-shadow: 0 0 40px var(--skate-pink);
 }
-
-body.radio-menu-open #radioMenuBtn img {
-    box-shadow:
-        0 0 25px var(--ice),
-        0 0 50px rgba(0, 180, 216, 0.6);
-}
-
-/* ==============================
-   MENU INDICATOR
-============================== */
 
 .radio-menu-indicator {
-    position: absolute;
-
-    bottom: -5px;
-    left: 50%;
-
-    transform: translateX(-50%);
-
-    display: flex;
-    align-items: center;
-
-    gap: 4px;
-
-    pointer-events: none;
+    display: none;
 }
 
-.radio-menu-indicator span {
-    display: block;
-
-    width: 6px;
-    height: 6px;
-
-    border-radius: 50%;
-
-    background: var(--skate-pink);
-
-    box-shadow:
-        0 0 8px var(--skate-pink);
-}
-
-.radio-menu-indicator span:nth-child(2) {
-    width: 8px;
-    height: 8px;
-
-    background: var(--ice);
-
-    box-shadow:
-        0 0 10px var(--ice);
-}
-
-/* ==============================
-   MENU BACKDROP
-============================== */
+/* MENU BACKDROP */
 
 #radioMenuBackdrop {
     position: fixed;
     inset: 0;
-
-    background: rgba(0, 0, 0, 0.7);
-
+    background: rgba(0,0,0,.65);
     backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
-
     opacity: 0;
     visibility: hidden;
-
     pointer-events: none;
-
+    transition: .35s ease;
     z-index: 4400;
-
-    transition:
-        opacity var(--menu-speed) ease,
-        visibility var(--menu-speed) ease;
 }
 
 body.radio-menu-open #radioMenuBackdrop {
     opacity: 1;
     visibility: visible;
-
     pointer-events: auto;
 }
 
-/* ==============================
-   SLIDING DRAWER
-============================== */
+/* DRAWER */
 
 #radioDrawer {
     position: fixed;
-
     top: 0;
     right: 0;
-
-    width: min(var(--menu-width), 100vw);
+    width: min(400px,100vw);
     height: 100vh;
     height: 100dvh;
-
-    background: rgba(10, 15, 26, 0.97);
-
+    background: rgba(10,15,26,.96);
     backdrop-filter: blur(30px);
-    -webkit-backdrop-filter: blur(30px);
-
-    border-left:
-        2px solid rgba(255, 77, 196, 0.3);
-
-    box-shadow:
-        -20px 0 60px rgba(0, 0, 0, 0.8);
-
+    border-left: 2px solid var(--border);
     transform: translateX(100%);
-
     visibility: hidden;
     pointer-events: none;
-
-    transition:
-        transform var(--menu-speed) ease,
-        visibility var(--menu-speed) ease;
-
-    overflow-x: hidden;
+    transition: transform .35s ease, visibility .35s ease;
     overflow-y: auto;
-
-    overscroll-behavior: contain;
-
     z-index: 4500;
 }
 
 body.radio-menu-open #radioDrawer {
     transform: translateX(0);
-
     visibility: visible;
     pointer-events: auto;
 }
 
-/* ==============================
-   MENU CONTENT
-============================== */
-
-.radio-menu-content {
-    display: flex;
-    flex-direction: column;
-
-    min-height: 100%;
-
-    padding: 35px 30px;
-}
-
-/* ==============================
-   MENU HEADER
-============================== */
-
-.radio-menu-header {
-    display: flex;
-
-    align-items: center;
-    justify-content: space-between;
-
-    gap: 15px;
-
-    margin-bottom: 40px;
-
-    padding-bottom: 25px;
-
-    border-bottom:
-        1px solid rgba(255, 255, 255, 0.1);
-}
-
-/* ==============================
-   MENU BRAND
-============================== */
-
-.radio-menu-brand {
-    display: flex;
-    flex-direction: column;
-
-    gap: 4px;
-}
-
-.radio-menu-brand-title {
-    color: var(--radio-white);
-
-    font-size: 28px;
-    font-weight: 900;
-
-    line-height: 1;
-
-    letter-spacing: 2px;
-
-    text-shadow:
-        0 0 20px rgba(255, 77, 196, 0.3);
-}
-
-.radio-menu-brand-subtitle {
-    color: var(--skate-pink);
-
-    font-size: 13px;
-    font-weight: 700;
-
-    letter-spacing: 4px;
-
-    text-shadow:
-        0 0 15px rgba(255, 77, 196, 0.4);
-}
-
-/* ==============================
-   CLOSE BUTTON
-============================== */
-
-.radio-menu-close {
-    width: 44px;
-    height: 44px;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    border:
-        1px solid rgba(255, 255, 255, 0.15);
-
-    border-radius: 50%;
-
-    background:
-        rgba(255, 255, 255, 0.05);
-
-    color: var(--radio-white);
-
-    font-size: 24px;
-
-    cursor: pointer;
-
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        transform 0.25s ease;
-}
-
-.radio-menu-close:hover {
-    background:
-        rgba(255, 77, 196, 0.15);
-
-    border-color: var(--skate-pink);
-
-    transform: rotate(90deg);
-}
-
-/* ==============================
-   MENU NAVIGATION
-============================== */
-
-.radio-menu-navigation {
-    display: flex;
-    flex-direction: column;
-
-    gap: 12px;
-
-    width: 100%;
-}
-
-/* ==============================
-   MENU ITEMS
-============================== */
-
-.radio-menu-item {
-    position: relative;
-
-    display: flex;
-
-    align-items: center;
-
-    gap: 15px;
-
-    width: 100%;
-    min-height: 65px;
-
-    padding: 16px 18px;
-
-    background:
-        rgba(255, 255, 255, 0.045);
-
-    border:
-        1px solid rgba(255, 255, 255, 0.1);
-
-    border-radius: 14px;
-
-    color: var(--radio-white);
-
-    font-family: inherit;
-    font-size: 16px;
-    font-weight: 600;
-
-    text-align: left;
-    text-decoration: none;
-
-    cursor: pointer;
-
-    transition:
-        background 0.25s ease,
-        border-color 0.25s ease,
-        box-shadow 0.25s ease,
-        transform 0.25s ease;
-}
-
-.radio-menu-item:hover {
-    background:
-        rgba(255, 77, 196, 0.12);
-
-    border-color:
-        rgba(255, 77, 196, 0.65);
-
-    box-shadow:
-        0 0 20px rgba(255, 77, 196, 0.15);
-
-    transform: translateX(4px);
-}
-
-.radio-menu-item:active {
-    transform: scale(0.98);
-}
-
-/* ==============================
-   ACTIVE MENU ITEM
-============================== */
-
-.radio-menu-item.active {
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255, 77, 196, 0.2),
-            rgba(0, 180, 216, 0.08)
-        );
-
-    border-color: var(--skate-pink);
-
-    box-shadow:
-        0 0 20px rgba(255, 77, 196, 0.15),
-        inset 0 0 15px rgba(255, 77, 196, 0.05);
-}
-
-.radio-menu-item.active .radio-menu-label {
-    color: var(--skate-pink);
-}
-
-/* ==============================
-   MENU ICONS
-============================== */
-
-.radio-menu-icon {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    width: 35px;
-    height: 35px;
-
-    flex-shrink: 0;
-
-    font-size: 25px;
-}
-
-/* ==============================
-   MENU LABELS
-============================== */
-
-.radio-menu-label {
-    flex: 1;
-
-    min-width: 0;
-
-    color: inherit;
-
-    font-size: 16px;
-    font-weight: 600;
-}
-
-/* ==============================
-   MENU ARROWS
-============================== */
-
-.radio-menu-arrow {
-    display: flex;
-
-    align-items: center;
-    justify-content: center;
-
-    flex-shrink: 0;
-
-    color: var(--skate-pink);
-
-    font-size: 25px;
-    font-weight: 300;
-
-    transition: transform 0.25s ease;
-}
-
-.radio-menu-item:hover .radio-menu-arrow {
-    transform: translateX(4px);
-}
-
-/* ==============================
-   EXTERNAL WEBSITE LINK
-============================== */
-
-.radio-menu-external {
-    margin-top: 15px;
-
-    border-color:
-        rgba(0, 180, 216, 0.3);
-
-    background:
-        rgba(0, 180, 216, 0.07);
-}
-
-.radio-menu-external:hover {
-    border-color: var(--ice);
-
-    background:
-        rgba(0, 180, 216, 0.15);
-
-    box-shadow:
-        0 0 20px rgba(0, 180, 216, 0.2);
-}
-
-.radio-menu-external .radio-menu-arrow {
-    color: var(--ice);
-}
-
-/* ==============================
-   MENU FOOTER
-============================== */
-
-.radio-menu-footer {
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-
-    gap: 8px;
-
-    margin-top: auto;
-
-    padding-top: 45px;
-    padding-bottom: 15px;
-
-    text-align: center;
-}
-
-.radio-menu-footer-title {
-    color: var(--radio-white);
-
-    font-size: 13px;
-    font-weight: 800;
-
-    letter-spacing: 2px;
-}
-
-.radio-menu-footer-subtitle {
-    color: var(--ice);
-
-    font-size: 12px;
-    font-weight: 500;
-
-    letter-spacing: 1px;
-}
-
-/* =======================================================
-   RADIO CONTENT PANELS
-======================================================= */
-
-#panelContainer {
-    position: fixed;
-    inset: 0;
-
-    display: none;
-
-    background:
-        rgba(0, 0, 0, 0.55);
-
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-
-    overflow-x: hidden;
-    overflow-y: auto;
-
-    z-index: 3000;
-}
-
-body.panel-open #panelContainer {
-    display: block;
-}
-
-/* =======================================================
-   MOBILE LAYOUT
-======================================================= */
-
-@media (max-width: 768px) {
-
-    /* RADIO STAGE */
-
-    #radioStage {
-        padding-top: 30px;
-        padding-bottom: 120px;
-
-        gap: 30px;
-    }
-
-    /* LOGO */
-
-    .station-logo {
-        width: 180px;
-    }
-
-    /* PLAYER BUTTONS */
-
-    .player-btn {
-        width: 70px !important;
-        height: 70px !important;
-
-        min-width: 70px !important;
-        min-height: 70px !important;
-    }
-
-    /* TOP CONTROLS */
-
-    #topControls {
-        gap: 25px;
-    }
-
-    /* PLAYER BAR */
-
-    #widePlayerBar {
-        height: 220px;
-
-        padding: 15px 20px;
-    }
-
-    /* MENU BUTTON */
-
-    #radioMenuBtn {
-        width: 90px;
-        height: 90px;
-
-        right: 20px;
-        bottom: 20px;
-    }
-
-    /* MENU DRAWER */
-
-    #radioDrawer {
-        width: 100vw;
-        max-width: 100vw;
-    }
-
-    /* MENU CONTENT */
-
-    .radio-menu-content {
-        padding: 30px 25px;
-    }
-
-    /* MENU HEADER */
-
-    .radio-menu-header {
-        margin-bottom: 30px;
-    }
-
-    /* MENU BRAND */
-
-    .radio-menu-brand-title {
-        font-size: 25px;
-    }
-
-    .radio-menu-brand-subtitle {
-        font-size: 12px;
-    }
-}
-
-/* =======================================================
-   SMALL PHONES
-======================================================= */
-
-@media (max-width: 480px) {
-
-    /* TOP CONTROLS */
-
-    #topControls {
-        gap: 20px !important;
-    }
-
-    /* LOGO */
-
-    .station-logo {
-        width: min(160px, 35vw);
-    }
-
-    /* PLAYER BUTTONS */
-
-    .player-btn {
-        width: 70px !important;
-        height: 70px !important;
-
-        min-width: 70px !important;
-        min-height: 70px !important;
-    }
-
-    /* PLAYER BAR */
-
-    #widePlayerBar {
-        height: 200px;
-
-        padding: 10px;
-    }
-
-    /* LIVE365 */
-
-    #livePlayer {
-        padding: 0;
-    }
-
-    /* MENU BUTTON */
-
-    #radioMenuBtn {
-        width: 80px;
-        height: 80px;
-
-        right: 15px;
-        bottom: 15px;
-    }
-
-    /* MENU CONTENT */
-
-    .radio-menu-content {
-        padding: 25px 20px;
-    }
-
-    /* MENU HEADER */
-
-    .radio-menu-header {
-        margin-bottom: 25px;
-    }
-
-    /* MENU BRAND */
-
-    .radio-menu-brand-title {
-        font-size: 23px;
-    }
-
-    .radio-menu-brand-subtitle {
-        font-size: 11px;
-        letter-spacing: 3px;
-    }
-
-    /* MENU ITEMS */
-
-    .radio-menu-item {
-        min-height: 60px;
-
-        padding: 14px 15px;
-
-        gap: 12px;
-    }
-
-    .radio-menu-icon {
-        width: 30px;
-        height: 30px;
-
-        font-size: 22px;
-    }
-
-    .radio-menu-label {
-        font-size: 15px;
-    }
-
-    /* MENU FOOTER */
-
-    .radio-menu-footer {
-        padding-top: 35px;
-    }
-}
-
-/* =======================================================
-   REDUCED MOTION
-======================================================= */
-
-@media (prefers-reduced-motion: reduce) {
-
-    #radioMenuBtn,
-    #radioMenuBtn img,
-    #radioDrawer,
-    #radioMenuBackdrop,
-    .radio-menu-item,
-    .radio-menu-close,
-    .radio-menu-arrow,
-    .player-btn {
-        transition: none !important;
-    }
-
-    .player-rotate {
-        animation: none !important;
-    }
-}
+/* 
