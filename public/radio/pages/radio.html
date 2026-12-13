@@ -37,7 +37,12 @@
             class="station-logo"
             alt="BSR Logo">
 
-       
+        <!-- Foreground Visual Player (JSON-driven) -->
+        <img
+            id="visualPlayer"
+            src="/radio/img/puffy/puff-look.jpg"
+            alt="Visual">
+
         <!-- Wide Player Bar -->
         <div id="widePlayerBar">
 
@@ -78,35 +83,3 @@
 
 </body>
 </html>
-✅ radio.css stays separate
-But it needs one small update so the background image inside HTML fades correctly.
-
-Here is the updated background section only (the rest of your CSS stays exactly the same):
-
-Css
-
-Copy
-/* BACKGROUND FADE */
-
-#bgCycle{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    overflow:hidden;
-}
-
-#bgCycle img{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    animation:bgFade 12s infinite;
-    opacity:1;
-}
-
-@keyframes bgFade{
-    0%{opacity:0;}
-    10%{opacity:1;}
-    40%{opacity:1;}
-    50%{opacity:0;}
-    100%{opacity:0;}
-}
