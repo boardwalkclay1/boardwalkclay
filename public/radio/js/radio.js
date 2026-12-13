@@ -20,7 +20,7 @@ const radio = {
             await navigation.init();
         }
 
-        // Load foreground visuals (the small images around the player)
+        // Load the player container visuals
         await loadPlayerVisual();
 
         // Initialize menu UI
