@@ -117,7 +117,7 @@ body::before{
 }
 
 #playPauseBtn.playing{
-    background-image:url('/radio/img/Neon Rollerblade Pause Icon.png') !important;
+    background-image:url('/radio/img/icons/inline-pause.jpg') !important;
 }
 
 /* VISUAL PLAYER */
