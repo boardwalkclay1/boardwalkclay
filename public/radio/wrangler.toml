@@ -1,0 +1,22 @@
+name = "boardwalk-skate-radio"
+compatibility_date = "2026-12-06"
+compatibility_flags = ["nodejs_compat"]
+
+pages_build_output_dir = "."
+
+[[d1_databases]]
+binding = "db_boardwalk"
+database_name = "boardwalk-clay"
+database_id = "339b48a7-cc43-4e0f-a117-d2977b26f4b3"
+
+[[services]]
+binding = "RADIO_API"
+service = "boardwalk-clay-api"
+
+[vars]
+APP_NAME = "Boardwalk Skate Radio"
+
+CHAT_ENABLED = "true"
+RADIO_ENABLED = "true"
+TICKETS_ENABLED = "true"
+COACHING_ENABLED = "true"
