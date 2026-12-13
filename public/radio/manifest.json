@@ -27,19 +27,19 @@
 
   "icons": [
     {
-      "src": "/radio/img/puffy/music-skate-me.png",
+      "src": "/radio/img/icons/BSR-icon.jpg",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/radio/img/puffy/music-skate-me.png",
+      "src": "/radio/img/icons/BSR-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/radio/img/puffy/music-skate-me.png",
+      "src": "/radio/img/icons/BSR-icon.jpg",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
