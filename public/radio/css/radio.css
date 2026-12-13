@@ -1,5 +1,5 @@
 /* =======================================================
-   BOARDWALK SKATE RADIO — FINAL GLOW VERSION
+   BOARDWALK SKATE RADIO — FINAL GLOW VERSION (FIXED)
 ======================================================= */
 
 :root{
@@ -68,6 +68,9 @@ body::before{
     align-items:center;
     justify-content:center;
     gap:40px;
+
+    /* Prevent collapse on mobile */
+    flex-wrap:nowrap;
 }
 
 /* LOGO WITH BLACK GLOW */
@@ -80,17 +83,21 @@ body::before{
         drop-shadow(0 0 65px black);
 }
 
-/* PLAYER BUTTONS — TRANSPARENT + BLACK GLOW */
+/* PLAYER BUTTONS — FIXED + GLOW */
 
 .player-btn{
     width:90px;
     height:90px;
 
+    /* Prevent shrinking on mobile */
+    flex-shrink:0 !important;
+    min-width:70px;
+    min-height:70px;
+
     background-color:transparent !important;
-    background-image:none !important;
-    background-size:contain;
-    background-position:center;
-    background-repeat:no-repeat;
+    background-size:contain !important;
+    background-position:center !important;
+    background-repeat:no-repeat !important;
 
     border:none;
     cursor:pointer;
@@ -154,7 +161,7 @@ body::before{
     position:relative;
     width:90vw;
     max-width:1200px;
-    height:260px; /* filled frame */
+    height:260px;
     display:flex;
     justify-content:center;
     align-items:center;
@@ -172,7 +179,7 @@ body::before{
     transform:translateY(-10px);
 }
 
-/* LIVE365 EMBED — FIXED HEIGHT */
+/* LIVE365 EMBED */
 
 #livePlayer{
     flex:1;
@@ -264,8 +271,10 @@ body.panel-open #panelContainer{
     }
 
     .player-btn{
-        width:70px;
-        height:70px;
+        width:70px !important;
+        height:70px !important;
+        min-width:70px !important;
+        min-height:70px !important;
     }
 
     #widePlayerBar{
@@ -288,9 +297,15 @@ body.panel-open #panelContainer{
 
 @media(max-width:480px){
 
+    #topControls{
+        gap:20px !important;
+    }
+
     .player-btn{
-        width:55px;
-        height:55px;
+        width:70px !important;
+        height:70px !important;
+        min-width:70px !important;
+        min-height:70px !important;
     }
 
     #widePlayerBar{
