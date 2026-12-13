@@ -6,7 +6,7 @@ export async function loadPlayerVisual() {
             return;
         }
 
-        const response = await fetch('/radio/data/player-visuals.json');
+        const response = await fetch('/radio/data/players-visuals.json');
         if (!response.ok) {
             throw new Error(`Visuals request failed: ${response.status}`);
         }
