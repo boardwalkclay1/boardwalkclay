@@ -22,9 +22,9 @@
 
 <body>
 
-<!-- FIXED BACKGROUND IMAGE (50% opacity) -->
+<!-- Background Image -->
 <div id="bgCycle">
-    <img src="/radio/img/puffy/music-is-freedom.jpg" alt="Background">
+    <img src="/radio/img/puffy/music-is-freedom.jpg" alt="">
 </div>
 
 <div id="app">
@@ -39,12 +39,6 @@
 
         <!-- Wide Player Bar -->
         <div id="widePlayerBar">
-
-            <!-- Foreground Visual -->
-            <img
-                id="visualPlayer"
-                src="/radio/img/puffy/puff-look.jpg"
-                alt="">
 
             <!-- Volume -->
             <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
@@ -84,8 +78,8 @@
 
 </body>
 </html>
-✅ CSS FIX — makes background visible at 50%
-Add this to your CSS (or replace your current background section):
+✅ CSS you need for 50% background
+Make sure this is in radio.css:
 
 Css
 
@@ -101,6 +95,6 @@ Copy
     width:100%;
     height:100%;
     object-fit:cover;
-    opacity:.5; /* <<< THIS MAKES IT 50% VISIBLE */
-    animation:none; /* <<< REMOVE FADE THAT HIDES IT */
+    opacity:.5; /* 50% visible */
+    animation:none; /* stop fading it out */
 }
