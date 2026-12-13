@@ -22,11 +22,6 @@
 
 <body>
 
-<!-- Background Image (faded) -->
-<div id="bgCycle">
-    <img src="/radio/img/puffy/music-is-freedom.jpg" alt="Background">
-</div>
-
 <div id="app">
 
     <main id="radioStage">
@@ -37,22 +32,21 @@
             class="station-logo"
             alt="BSR Logo">
 
-        <!-- Foreground Visual Player (JSON-driven) -->
-        <img
-            id="visualPlayer"
-            src="/radio/img/puffy/puff-look.jpg"
-            alt="Visual">
-
         <!-- Wide Player Bar -->
         <div id="widePlayerBar">
+            <img
+                id="visualPlayer"
+                src="/radio/img/puffy/puff-look.jpg"
+                alt="">
 
             <!-- Volume -->
-            <button id="volumeBtn" class="player-btn"></button>
+            <button id="volumeBtn" class="player-btn" aria-label="Volume"></button>
 
             <!-- Live365 Embed -->
             <div id="livePlayer">
                 <iframe
                     src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"
+                    title="Live365 radio player"
                     width="100%"
                     height="120"
                     frameborder="0">
@@ -60,7 +54,7 @@
             </div>
 
             <!-- Play/Pause -->
-            <button id="playPauseBtn" class="player-btn paused"></button>
+            <button id="playPauseBtn" class="player-btn paused" aria-label="Play or pause"></button>
 
         </div>
 
