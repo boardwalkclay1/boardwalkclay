@@ -23,6 +23,36 @@
 
 <link rel="stylesheet" href="/css/app.css">
 
+<!-- BOARDWALK SKATE RADIO WIDGET -->
+<link rel="stylesheet" href="https://skateradio.app/css/radio-widget.css">
+<link rel="stylesheet" href="https://skateradio.app/css/radio-menu.css">
+
+<style>
+    /* Radio widget integration */
+    #radio .radio-player {
+        width: 100%;
+        max-width: 900px;
+        margin: 30px auto;
+    }
+
+    #boardwalk-radio-widget {
+        width: 100%;
+    }
+
+    #boardwalk-radio-widget .bsr-widget {
+        width: 100%;
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    @media (max-width: 768px) {
+        #radio .radio-player {
+            width: 100%;
+            padding: 0 10px;
+        }
+    }
+</style>
+
 </head>
 
 <body>
@@ -116,11 +146,9 @@
         </h2>
 
         <p>
-
             One of the viral videos that introduced
             Boardwalk Playground to millions of viewers
             around the world.
-
         </p>
 
     </div>
@@ -128,13 +156,13 @@
     <div class="viral-video">
 
         <iframe
-            src="https://www.facebook.com/plugins/video.php?height=476&href=https%3A%2F%2Fwww.facebook.com%2FBETMusic%2Fvideos%2F3306042516346592%2F&show_text=false&width=500&t=0"
+            src="https://www.facebook.com/plugins/video.php?height=476&amp;href=https%3A%2F%2Fwww.facebook.com%2FBETMusic%2Fvideos%2F3306042516346592%2F&amp;show_text=false&amp;width=500&amp;t=0"
             width="500"
             height="520"
             style="border:none;overflow:hidden;"
             scrolling="no"
             frameborder="0"
-            allowfullscreen="true"
+            allowfullscreen
             allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share">
         </iframe>
 
@@ -162,15 +190,12 @@
             class="profile-image">
 
         <p>
-
             Inspired by ocean waves,
             rhythm,
             creativity and movement.
-
         </p>
 
         <p>
-
             Boardwalk Playground became known worldwide
             through viral longboard dancing videos
             and continues inspiring riders,
@@ -178,7 +203,6 @@
             performances,
             coaching,
             community and music.
-
         </p>
 
     </div>
@@ -198,13 +222,11 @@
         </h2>
 
         <p>
-
             Viral reels,
             featured performances,
             Facebook features,
             Instagram reels,
             and YouTube shorts.
-
         </p>
 
     </div>
@@ -213,23 +235,22 @@
 
 </section>
 
+<!-- BOARDWALK SKATE RADIO -->
+
 <section id="radio" class="radio-section">
 
     <div class="radio-content">
 
         <span class="section-badge">
-            BOARDWALK RADIO WAVES
+            BOARDWALK SKATE RADIO
         </span>
 
         <h2>
-
             Ride The Wave.
             Feel The Flow.
-
         </h2>
 
         <p>
-
             Inspired by ocean waves,
             longboard flow
             and great music.
@@ -237,12 +258,13 @@
             No genre restrictions.
 
             Just music that moves people.
-
         </p>
+
+        <!-- BOOMBOX WIDGET -->
 
         <div class="radio-player">
 
-            <iframe width="450" height="316" frameborder="0" src="https://live365.com/embeds/v1/player/a50095?s=md&m=dark&c=mp3"></iframe>
+            <div id="boardwalk-radio-widget"></div>
 
         </div>
 
@@ -273,11 +295,9 @@
             </h3>
 
             <p>
-
                 Exclusive performances,
                 live interaction and
                 community chat.
-
             </p>
 
             <a
@@ -297,12 +317,10 @@
             </h3>
 
             <p>
-
                 Learn flow,
                 style,
                 transitions,
                 footwork and performance techniques.
-
             </p>
 
             <a
@@ -342,10 +360,8 @@
             </h3>
 
             <p>
-
                 Build confidence,
                 balance and flow.
-
             </p>
 
         </div>
@@ -357,10 +373,8 @@
             </h3>
 
             <p>
-
                 Improve transitions,
                 creativity and technical skills.
-
             </p>
 
         </div>
@@ -372,12 +386,10 @@
             </h3>
 
             <p>
-
                 Personal mentoring,
                 video reviews,
                 advanced training and
                 performance development.
-
             </p>
 
         </div>
@@ -409,10 +421,8 @@
             </h3>
 
             <p>
-
                 Follow performances,
                 coaching and future releases.
-
             </p>
 
         </div>
@@ -424,11 +434,9 @@
             </h3>
 
             <p>
-
                 Manage tickets,
                 coaching sessions
                 and community access.
-
             </p>
 
         </div>
@@ -440,11 +448,9 @@
             </h3>
 
             <p>
-
                 Connect with riders,
                 listeners,
                 fans and supporters.
-
             </p>
 
         </div>
@@ -470,6 +476,8 @@
 
 </footer>
 
+<!-- EXISTING SCRIPTS -->
+
 <script async src="https://www.instagram.com/embed.js"></script>
 
 <script src="/js/api.js"></script>
@@ -482,6 +490,79 @@
 <script src="/js/admin.js"></script>
 <script src="/js/dashboard.js"></script>
 <script src="/js/app.js"></script>
+
+<!-- BOARDWALK SKATE RADIO WIDGET -->
+
+<script src="https://skateradio.app/js/radio-widget.js"></script>
+
+<script type="module" src="https://skateradio.app/js/radio-menu.js"></script>
+
+<!-- CROSS-DOMAIN WIDGET PATHS -->
+
+<script>
+(function () {
+    const RADIO_SITE = 'https://skateradio.app';
+    const container = document.getElementById('boardwalk-radio-widget');
+
+    if (!container) return;
+
+    // Correct widget image paths for the radio domain.
+    const observer = new MutationObserver(() => {
+        const image = container.querySelector('.bsr-boombox');
+
+        if (image && image.getAttribute('src') === '/img/icons/jukeboxs.jpg') {
+            image.src = RADIO_SITE + '/img/icons/jukeboxs.jpg';
+        }
+    });
+
+    observer.observe(container, {
+        childList: true,
+        subtree: true
+    });
+
+    // Keep radio navigation on the radio website.
+    const radioPages = {
+        '.bsr-support': '/pages/support.html',
+        '.bsr-about': '/pages/about.html',
+        '.bsr-radio': '/',
+        '.bsr-large-two': '/pages/jukebox.html'
+    };
+
+    container.addEventListener('click', event => {
+        for (const [selector, path] of Object.entries(radioPages)) {
+            if (event.target.closest(selector)) {
+                event.preventDefault();
+                event.stopImmediatePropagation();
+                window.location.href = RADIO_SITE + path;
+                return;
+            }
+        }
+    }, true);
+
+    // Connect the boombox menu to the radio menu.
+    document.addEventListener('click', event => {
+        const button = event.target.closest('#radioDrawer [data-panel]');
+
+        if (!button) return;
+
+        const pages = {
+            home: '/',
+            about: '/pages/about.html',
+            jukebox: '/pages/jukebox.html',
+            uses: '/pages/uses.html',
+            support: '/pages/support.html'
+        };
+
+        const path = pages[button.dataset.panel];
+
+        if (path) {
+            event.preventDefault();
+            event.stopImmediatePropagation();
+            window.location.href = RADIO_SITE + path;
+        }
+    }, true);
+})();
+</script>
 
 </body>
 </html>
