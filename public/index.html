@@ -23,12 +23,9 @@
 
 <link rel="stylesheet" href="/css/app.css">
 
-<!-- BOARDWALK SKATE RADIO WIDGET -->
-<link rel="stylesheet" href="https://skateradio.app/css/radio-widget.css">
-<link rel="stylesheet" href="https://skateradio.app/css/radio-menu.css">
-
 <style>
-    /* Radio widget integration */
+    /* BOARDWALK SKATE RADIO WIDGET */
+
     #radio .radio-player {
         width: 100%;
         max-width: 900px;
@@ -36,10 +33,6 @@
     }
 
     #boardwalk-radio-widget {
-        width: 100%;
-    }
-
-    #boardwalk-radio-widget .bsr-widget {
         width: 100%;
         max-width: 900px;
         margin: 0 auto;
@@ -260,7 +253,7 @@
             Just music that moves people.
         </p>
 
-        <!-- BOOMBOX WIDGET -->
+        <!-- EMBEDDABLE RADIO WIDGET -->
 
         <div class="radio-player">
 
@@ -491,77 +484,11 @@
 <script src="/js/dashboard.js"></script>
 <script src="/js/app.js"></script>
 
-<!-- BOARDWALK SKATE RADIO WIDGET -->
+<!-- BOARDWALK SKATE RADIO EMBED -->
 
-<script src="https://skateradio.app/js/radio-widget.js"></script>
-
-<script type="module" src="https://skateradio.app/js/radio-menu.js"></script>
-
-<!-- CROSS-DOMAIN WIDGET PATHS -->
-
-<script>
-(function () {
-    const RADIO_SITE = 'https://skateradio.app';
-    const container = document.getElementById('boardwalk-radio-widget');
-
-    if (!container) return;
-
-    // Correct widget image paths for the radio domain.
-    const observer = new MutationObserver(() => {
-        const image = container.querySelector('.bsr-boombox');
-
-        if (image && image.getAttribute('src') === '/img/icons/jukeboxs.jpg') {
-            image.src = RADIO_SITE + '/img/icons/jukeboxs.jpg';
-        }
-    });
-
-    observer.observe(container, {
-        childList: true,
-        subtree: true
-    });
-
-    // Keep radio navigation on the radio website.
-    const radioPages = {
-        '.bsr-support': '/pages/support.html',
-        '.bsr-about': '/pages/about.html',
-        '.bsr-radio': '/',
-        '.bsr-large-two': '/pages/jukebox.html'
-    };
-
-    container.addEventListener('click', event => {
-        for (const [selector, path] of Object.entries(radioPages)) {
-            if (event.target.closest(selector)) {
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                window.location.href = RADIO_SITE + path;
-                return;
-            }
-        }
-    }, true);
-
-    // Connect the boombox menu to the radio menu.
-    document.addEventListener('click', event => {
-        const button = event.target.closest('#radioDrawer [data-panel]');
-
-        if (!button) return;
-
-        const pages = {
-            home: '/',
-            about: '/pages/about.html',
-            jukebox: '/pages/jukebox.html',
-            uses: '/pages/uses.html',
-            support: '/pages/support.html'
-        };
-
-        const path = pages[button.dataset.panel];
-
-        if (path) {
-            event.preventDefault();
-            event.stopImmediatePropagation();
-            window.location.href = RADIO_SITE + path;
-        }
-    }, true);
-})();
+<script
+    src="https://skateradio.app/js/bsr-embed.js"
+    defer>
 </script>
 
 </body>
