@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Images & Animation Guide</title>
+<style>
+:root {
+  --bg: #0b101a;
+  --panel: #1b2839;
+  --border: #3a4b61;
+  --gold: #f5c45d;
+  --text: #f3f5fa;
+  --muted: #b5c2d0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Arial, sans-serif;
+}
+header {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #263e57, #101521);
+}
+h1 { font-size: clamp(32px, 6vw, 58px); margin: 8px 0; }
+h2 { color: var(--gold); }
+main { max-width: 1100px; margin: auto; padding: 25px 18px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 15px;
+}
+.tag { color: var(--gold); font-size: 12px; font-weight: bold; letter-spacing: 2px; }
+.number { font-size: 40px; font-weight: bold; color: var(--gold); }
+li { margin: 8px 0; }
+code { color: #a9d8ef; }
+small { color: var(--muted); }
+pre {
+  background: #101926;
+  padding: 18px;
+  border-radius: 9px;
+  overflow-x: auto;
+}
+.demo {
+  height: 220px;
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: linear-gradient(#344f70, #bd825d 65%, #283747 65%);
+}
+.demo .trail {
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  height: 35%;
+  background: repeating-linear-gradient(
+    90deg, #283747 0 80px, #35475a 80px 82px
+  );
+  animation: travel 9s linear infinite;
+}
+.demo .rider {
+  position: absolute;
+  bottom: 26%;
+  left: 40%;
+  font-size: 55px;
+  animation: bob 2s ease-in-out infinite;
+}
+@keyframes travel {
+  to { background-position: -320px 0; }
+}
+@keyframes bob {
+  50% { transform: translateY(-5px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo * { animation: none !important; }
+}
+footer { text-align: center; padding: 25px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+<h1>IMAGES & ANIMATION GUIDE</h1>
+<p>Still photography, transparent characters and layered motion</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>Visual Direction</h2>
+<p>Boardwalk Trail will use still photographs and transparent character cutouts instead of fully animated 3D characters.</p>
+<p>JavaScript will change the images as scenes progress, while CSS adds subtle movement, depth, lighting, and transitions.</p>
+</section>
+
+<section class="grid">
+<div class="card">
+<div class="number">65</div>
+<h3>Backgrounds</h3>
+<p>Trail sections, neighborhoods, emergency scenes, skate locations, Big's shop, and mystery scenes.</p>
+</div>
+<div class="card">
+<div class="number">85</div>
+<h3>Character Cutouts</h3>
+<p>Clay's poses and dance steps, Big, Pat, other skaters, bikers, and suspects.</p>
+</div>
+<div class="card">
+<div class="number">30</div>
+<h3>Props & Overlays</h3>
+<p>Longboard equipment, Pocket Hugs, clues, weather, lighting, and foreground elements.</p>
+</div>
+</section>
+
+<section class="card">
+<h2>Layered Scene Preview</h2>
+<div class="demo" aria-label="Illustration of layered scenery with gentle movement">
+<div class="trail"></div>
+<div class="rider">🛹</div>
+</div>
+<small>Concept demonstration. Actual scenes will use your photographs and transparent character images.</small>
+</section>
+
+<section class="card">
+<h2>Background Image Requirements</h2>
+<ul>
+<li>Landscape composition, preferably 16:9.</li>
+<li>Suggested working resolution: 1920 × 1080.</li>
+<li>WebP or JPG format.</li>
+<li>Enough space for character positioning and dialogue overlays.</li>
+<li>Consistent perspective across connected scenes.</li>
+<li>Day, evening, night, or weather variations where necessary.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Transparent Character Requirements</h2>
+<ul>
+<li>PNG or transparent WebP format.</li>
+<li>Full-body poses where possible.</li>
+<li>Consistent scale and orientation.</li>
+<li>Separate idle, skating, talking, reacting, and exhausted poses.</li>
+<li>Individual footwork stages for Clay's real dance moves.</li>
+<li>Separate skating and Pocket Hug placement poses for Pat.</li>
+<li>Repair and conversation poses for Big.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Animation Types</h2>
+<ul>
+<li><strong>Background Pan:</strong> Slowly move the background horizontally.</li>
+<li><strong>Zoom:</strong> Gentle camera movement for dramatic scenes.</li>
+<li><strong>Parallax:</strong> Foreground and background move at different speeds.</li>
+<li><strong>Character Slide:</strong> Move a transparent cutout across the scene.</li>
+<li><strong>Character Bob:</strong> Subtle vertical motion while skating.</li>
+<li><strong>Pose Switching:</strong> Change images during dance sequences.</li>
+<li><strong>Fade:</strong> Transition between scenes and characters.</li>
+<li><strong>Lighting:</strong> Change scene brightness and color.</li>
+<li><strong>Weather:</strong> Display optional rain or atmosphere overlays.</li>
+<li><strong>Screen Effects:</strong> Controlled blur or shake during fictional poison episodes.</li>
+</ul>
+<p>All nonessential animations should respect reduced-motion preferences.</p>
+</section>
+
+<section class="card">
+<h2>Asset Folder Structure</h2>
+<pre>assets/
+├── backgrounds/
+│   ├── opening/
+│   ├── beltline/
+│   ├── neighborhoods/
+│   └── big-shop/
+├── characters/
+│   ├── clay/
+│   │   └── dance/
+│   ├── big/
+│   ├── pat/
+│   └── npc/
+├── props/
+│   ├── equipment/
+│   ├── inventory/
+│   └── clues/
+└── overlays/
+    ├── weather/
+    └── lighting/</pre>
+</section>
+
+<section class="card">
+<h2>Required Asset JSON Information</h2>
+<ul>
+<li>Unique asset ID.</li>
+<li>File path.</li>
+<li>Asset category.</li>
+<li>Image dimensions.</li>
+<li>Whether transparency is required.</li>
+<li>Associated character, location, or scene IDs.</li>
+<li>Default positioning and scale.</li>
+<li>Animation preset.</li>
+<li>Source, creator, and usage permission.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Files</h2>
+<ul>
+<li><code>data/assets.json</code></li>
+<li><code>js/assets.js</code></li>
+<li><code>js/animations.js</code></li>
+<li><code>css/animations.css</code></li>
+<li><code>assets/</code></li>
+</ul>
+</section>
+
+</main>
+<footer>BOARDWALK TRAIL | VISUAL PRODUCTION REFERENCE</footer>
+</body>
+</html>
