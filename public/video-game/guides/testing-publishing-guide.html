@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Testing & Publishing Guide</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b101a;
+  color: #f3f5fa;
+  font: 16px/1.6 Arial, sans-serif;
+}
+header {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #285047, #101521);
+}
+h1 { font-size: clamp(32px, 6vw, 58px); margin: 8px 0; }
+h2 { color: #f5c45d; }
+main { max-width: 1050px; margin: auto; padding: 25px 18px; }
+.card {
+  background: #1b2839;
+  border: 1px solid #3a4b61;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.check {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 12px;
+  margin: 8px 0;
+  background: #26384d;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.check input {
+  margin-top: 5px;
+  accent-color: #f5c45d;
+}
+.check.done { opacity: .6; text-decoration: line-through; }
+button {
+  background: #f5c45d;
+  color: #141820;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 18px;
+  cursor: pointer;
+  font-weight: bold;
+}
+.progress {
+  height: 12px;
+  background: #344154;
+  border-radius: 20px;
+  overflow: hidden;
+}
+#progressFill {
+  height: 100%;
+  width: 0;
+  background: #65d8a6;
+}
+pre {
+  background: #101926;
+  padding: 18px;
+  border-radius: 9px;
+  overflow-x: auto;
+  font: 13px/1.7 Consolas, monospace;
+}
+code { color: #a9d8ef; }
+small { color: #b5c2d0; }
+footer { text-align: center; padding: 25px; color: #9caabc; }
+</style>
+</head>
+<body>
+
+<header>
+<p>BOARDWALK TRAIL DEVELOPMENT</p>
+<h1>TESTING & PUBLISHING GUIDE</h1>
+<p>Quality control, mobile testing, validation and release preparation</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>Release Readiness</h2>
+<p id="progressText">0 tests completed</p>
+<div class="progress"><div id="progressFill"></div></div>
+<p><small>Checklist progress is saved in this browser.</small></p>
+<button id="resetBtn">Reset Checklist</button>
+</section>
+
+<section class="card">
+<h2>1. File & JSON Validation</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">All required JavaScript files exist.</label>
+<label class="check"><input type="checkbox">All required JSON files exist.</label>
+<label class="check"><input type="checkbox">Every JSON file contains valid JSON.</label>
+<label class="check"><input type="checkbox">All character, scene, item and asset IDs are unique.</label>
+<label class="check"><input type="checkbox">Every referenced character exists.</label>
+<label class="check"><input type="checkbox">Every referenced item and power-up exists.</label>
+<label class="check"><input type="checkbox">Every background and character image path is valid.</label>
+<label class="check"><input type="checkbox">Every scene has valid next-scene references.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>2. Story & Gameplay Testing</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">New Game starts Chapter 1 correctly.</label>
+<label class="check"><input type="checkbox">Every chapter can be reached through valid gameplay.</label>
+<label class="check"><input type="checkbox">Dialogue appears in the correct order.</label>
+<label class="check"><input type="checkbox">Choices apply the correct consequences.</label>
+<label class="check"><input type="checkbox">Completed encounters do not repeat incorrectly.</label>
+<label class="check"><input type="checkbox">Clues unlock the correct dialogue and story options.</label>
+<label class="check"><input type="checkbox">All intended endings can be reached.</label>
+<label class="check"><input type="checkbox">The game handles failure conditions correctly.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>3. Survival & Equipment Testing</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">The fictional poison system changes stats correctly.</label>
+<label class="check"><input type="checkbox">Dance challenges produce the correct results.</label>
+<label class="check"><input type="checkbox">Board wear is calculated correctly.</label>
+<label class="check"><input type="checkbox">Repairs require the correct items.</label>
+<label class="check"><input type="checkbox">Inventory stacking and slot limits work.</label>
+<label class="check"><input type="checkbox">Pocket Hugs apply their approved effects.</label>
+<label class="check"><input type="checkbox">The game clock advances correctly.</label>
+<label class="check"><input type="checkbox">No stat exceeds its defined limits.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>4. Save & Load Testing</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">Save Game records the current state.</label>
+<label class="check"><input type="checkbox">Continue restores the correct scene.</label>
+<label class="check"><input type="checkbox">Inventory is restored accurately.</label>
+<label class="check"><input type="checkbox">Equipment condition is preserved.</label>
+<label class="check"><input type="checkbox">Clues and story flags are preserved.</label>
+<label class="check"><input type="checkbox">Corrupt save data is handled gracefully.</label>
+<label class="check"><input type="checkbox">New Game does not accidentally overwrite an existing save without warning.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>5. Images & Animation Testing</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">All scene backgrounds display correctly.</label>
+<label class="check"><input type="checkbox">Transparent character images display without unwanted backgrounds.</label>
+<label class="check"><input type="checkbox">Characters remain correctly positioned on mobile.</label>
+<label class="check"><input type="checkbox">Animations do not interfere with gameplay controls.</label>
+<label class="check"><input type="checkbox">Reduced-motion preferences are respected.</label>
+<label class="check"><input type="checkbox">Missing images do not crash the game.</label>
+<label class="check"><input type="checkbox">Images load efficiently during scene transitions.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>6. Mobile & Accessibility Testing</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">The title screen works on iPhone.</label>
+<label class="check"><input type="checkbox">The title screen works on Android.</label>
+<label class="check"><input type="checkbox">Dialogue is readable on small screens.</label>
+<label class="check"><input type="checkbox">Touch controls work for dance challenges.</label>
+<label class="check"><input type="checkbox">Keyboard controls work on desktop.</label>
+<label class="check"><input type="checkbox">Buttons are large enough for touch interaction.</label>
+<label class="check"><input type="checkbox">The interface remains usable in landscape and portrait orientations.</label>
+<label class="check"><input type="checkbox">The game works with sound disabled.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>7. Publishing Checklist</h2>
+<div class="checklist">
+<label class="check"><input type="checkbox">GitHub repository contains the current source files.</label>
+<label class="check"><input type="checkbox">All required runtime assets are included.</label>
+<label class="check"><input type="checkbox">No private credentials or development secrets are published.</label>
+<label class="check"><input type="checkbox">Image and audio usage permissions have been reviewed.</label>
+<label class="check"><input type="checkbox">The game loads through an HTTP or HTTPS server.</label>
+<label class="check"><input type="checkbox">All JavaScript modules load with the correct content type.</label>
+<label class="check"><input type="checkbox">All JSON files return the expected data.</label>
+<label class="check"><input type="checkbox">The published game has been tested on mobile.</label>
+</div>
+</section>
+
+<section class="card">
+<h2>Suggested Local Testing</h2>
+<p>From the <code>video-game</code> folder, start a local development server:</p>
+<pre>python -m http.server 8000</pre>
+<p>Then open the local server in your browser. This allows JavaScript modules and JSON requests to run through HTTP rather than opening the HTML directly as a local file.</p>
+</section>
+
+<section class="card">
+<h2>Required Supporting Files</h2>
+<ul>
+<li><code>js/saves.js</code></li>
+<li><code>js/data-loader.js</code></li>
+<li><code>data/game.json</code></li>
+<li><code>data/assets.json</code></li>
+<li><code>tests/</code></li>
+<li><code>README.md</code></li>
+</ul>
+</section>
+
+</main>
+
+<footer>BOARDWALK TRAIL | TESTING & PUBLISHING REFERENCE</footer>
+
+<script>
+"use strict";
+
+const STORAGE_KEY = "boardwalk-trail-testing-guide-v1";
+const boxes = [...document.querySelectorAll(".check input")];
+
+let saved = [];
+
+try {
+  saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+} catch {
+  saved = [];
+}
+
+function update() {
+  let complete = 0;
+
+  boxes.forEach((box, index) => {
+    box.closest(".check").classList.toggle("done", box.checked);
+    if (box.checked) complete++;
+  });
+
+  document.getElementById("progressText").textContent =
+    complete + " of " + boxes.length + " tests completed";
+
+  document.getElementById("progressFill").style.width =
+    (complete / boxes.length * 100) + "%";
+}
+
+boxes.forEach((box, index) => {
+  box.checked = Boolean(saved[index]);
+
+  box.addEventListener("change", () => {
+    localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify(boxes.map(item => item.checked))
+    );
+    update();
+  });
+});
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  if (!confirm("Reset the testing checklist?")) return;
+
+  boxes.forEach(box => box.checked = false);
+  localStorage.removeItem(STORAGE_KEY);
+  update();
+});
+
+update();
+</script>
+
+</body>
+</html>
