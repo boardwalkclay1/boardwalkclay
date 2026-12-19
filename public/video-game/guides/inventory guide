@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Inventory Guide</title>
+<style>
+:root {
+  --bg: #0b1019;
+  --panel: #192536;
+  --panel2: #223348;
+  --border: #384a60;
+  --text: #f3f6fa;
+  --muted: #aebccd;
+  --gold: #f5c45d;
+  --green: #65d8a6;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Arial, sans-serif;
+}
+header {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #1b4256, #101521);
+}
+h1 { font-size: clamp(34px, 6vw, 62px); margin: 10px 0; }
+h2 { color: var(--gold); margin-top: 0; }
+p { line-height: 1.6; }
+.subtitle { color: var(--muted); }
+main { max-width: 1200px; margin: auto; padding: 25px 18px 70px; }
+.section { margin: 35px 0; }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
+  gap: 15px;
+}
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.card h3 { margin: 0 0 10px; }
+.card p { color: var(--muted); }
+.tag {
+  display: inline-block;
+  padding: 5px 9px;
+  background: var(--panel2);
+  border-radius: 20px;
+  font-size: 12px;
+  color: var(--gold);
+  margin-bottom: 12px;
+}
+.effect { color: var(--green); font-weight: bold; }
+ul { line-height: 1.9; }
+footer { text-align: center; padding: 25px; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <p>BOARDWALK CLAY PRESENTS</p>
+  <h1>BOARDWALK TRAIL</h1>
+  <p class="subtitle">Inventory Items, Equipment & Power-Ups</p>
+</header>
+
+<main>
+
+<section class="section">
+  <h2>Survival Items</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Consumable</span>
+      <h3>Water Bottle</h3>
+      <p>Restores stamina and reduces fatigue. Can be refilled at certain checkpoints.</p>
+      <div class="effect">Effect: Stamina Recovery</div>
+    </div>
+    <div class="card">
+      <span class="tag">Consumable</span>
+      <h3>Energy Bar</h3>
+      <p>Provides a quick stamina boost for the next stretch of the trail.</p>
+      <div class="effect">Effect: Temporary Energy Boost</div>
+    </div>
+    <div class="card">
+      <span class="tag">Medical Supply</span>
+      <h3>First Aid Kit</h3>
+      <p>Restores health lost from falls and injuries. Does not cure the fictional poison.</p>
+      <div class="effect">Effect: Health Recovery</div>
+    </div>
+    <div class="card">
+      <span class="tag">Special Power-Up</span>
+      <h3>Pat's Pocket Hug</h3>
+      <p>A small heart left along the trail by Pat. Helps Clay remember dance moves during difficult moments.</p>
+      <div class="effect">Effect: Memory Recovery + Mistake Protection</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Longboard Equipment & Repairs</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Reusable Tool</span>
+      <h3>Skate Tool</h3>
+      <p>Adjust trucks and install replacement parts when available.</p>
+      <div class="effect">Effect: Enables Repairs</div>
+    </div>
+    <div class="card">
+      <span class="tag">Replacement Part</span>
+      <h3>Spare Wheels</h3>
+      <p>Replace worn wheels and improve stability and rolling performance.</p>
+      <div class="effect">Effect: Restores Wheel Condition</div>
+    </div>
+    <div class="card">
+      <span class="tag">Replacement Part</span>
+      <h3>Bearings</h3>
+      <p>Replace damaged bearings and restore rolling efficiency.</p>
+      <div class="effect">Effect: Improves Rolling</div>
+    </div>
+    <div class="card">
+      <span class="tag">Replacement Part</span>
+      <h3>Grip Tape</h3>
+      <p>Restores deck traction and improves performance during dance sequences.</p>
+      <div class="effect">Effect: Improves Footwork Grip</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Mystery & Investigation</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Utility</span>
+      <h3>Phone</h3>
+      <p>Read messages, contact Big, examine clues, and manage battery life.</p>
+      <div class="effect">Effect: Communication + Clue Access</div>
+    </div>
+    <div class="card">
+      <span class="tag">Utility</span>
+      <h3>Portable Charger</h3>
+      <p>Restores phone battery while taking up an inventory slot.</p>
+      <div class="effect">Effect: Phone Battery Recovery</div>
+    </div>
+    <div class="card">
+      <span class="tag">Quest Item</span>
+      <h3>Suspicious Note</h3>
+      <p>Provides evidence and unlocks additional dialogue or investigation choices.</p>
+      <div class="effect">Effect: Unlocks Story Information</div>
+    </div>
+    <div class="card">
+      <span class="tag">Quest Item</span>
+      <h3>Photograph</h3>
+      <p>Helps identify suspects or reconstruct missing memories.</p>
+      <div class="effect">Effect: Investigation Clue</div>
+    </div>
+    <div class="card">
+      <span class="tag">Quest Item</span>
+      <h3>Shop Token</h3>
+      <p>Can unlock a repair, favor, or special encounter.</p>
+      <div class="effect">Effect: Unlocks Community Assistance</div>
+    </div>
+    <div class="card">
+      <span class="tag">Navigation</span>
+      <h3>Trail Map</h3>
+      <p>Reveals checkpoints, route options, and possible shortcuts.</p>
+      <div class="effect">Effect: Route Discovery</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Rare Power-Ups</h2>
+  <div class="grid">
+    <div class="card">
+      <span class="tag">Rare</span>
+      <h3>Golden Pocket Hug</h3>
+      <p>A special version of Pat's Pocket Hug that restores memory and prevents one serious dance mistake.</p>
+      <div class="effect">Effect: Strong Memory Protection</div>
+    </div>
+    <div class="card">
+      <span class="tag">Rare</span>
+      <h3>Memory Mixtape</h3>
+      <p>Unlocks a forgotten dance combination or memory connected to the mystery.</p>
+      <div class="effect">Effect: Unlocks Memory</div>
+    </div>
+    <div class="card">
+      <span class="tag">Rare</span>
+      <h3>Big's Lucky Wheel</h3>
+      <p>A special item connected to Big's skating community. Reduces board wear temporarily.</p>
+      <div class="effect">Effect: Temporary Board Protection</div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Inventory Rules</h2>
+  <div class="card">
+    <ul>
+      <li>12 inventory slots, excluding equipped longboard parts.</li>
+      <li>Small consumables can stack.</li>
+      <li>Large replacement parts may take additional space.</li>
+      <li>Using some items costs valuable game time.</li>
+      <li>Quest clues are stored in a separate journal.</li>
+      <li>Equipment repairs require the appropriate tool and replacement parts.</li>
+      <li>Some items can be combined to produce stronger effects.</li>
+      <li>All final item effects and values will be defined in JSON.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="section">
+  <h2>How Inventory Connects to the Game</h2>
+  <div class="card">
+    <p><strong>items.json:</strong> Defines item properties and effects.</p>
+    <p><strong>inventory.js:</strong> Handles collecting, using, stacking, and removing items.</p>
+    <p><strong>stats.js:</strong> Applies stat changes from items.</p>
+    <p><strong>equipment.js:</strong> Handles repairs and replacement parts.</p>
+    <p><strong>game.js:</strong> Coordinates item actions with story progression.</p>
+    <p><strong>saves.js:</strong> Saves inventory and equipment conditions.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  BOARDWALK TRAIL | INVENTORY DESIGN REFERENCE
+</footer>
+
+</body>
+</
