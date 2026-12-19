@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Asset & Encounter ID Guide</title>
+
+<style>
+:root {
+  --bg: #0b101a;
+  --panel: #1b2839;
+  --panel2: #25364b;
+  --border: #3a4b61;
+  --gold: #f5c45d;
+  --text: #f3f5fa;
+  --muted: #b5c2d0;
+  --green: #65d8a6;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 16px/1.6 Arial, sans-serif;
+}
+
+header {
+  text-align: center;
+  padding: 45px 20px;
+  background: linear-gradient(135deg, #24485c, #101521);
+}
+
+h1 {
+  font-size: clamp(32px, 6vw, 58px);
+  margin: 8px 0;
+}
+
+h2 { color: var(--gold); }
+
+h3 { margin-bottom: 8px; }
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 25px 18px 70px;
+}
+
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 15px;
+}
+
+.tag {
+  color: var(--gold);
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+code { color: #a9d8ef; }
+
+pre {
+  background: #101926;
+  padding: 18px;
+  border-radius: 9px;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #cfe2f4;
+  font: 13px/1.7 Consolas, monospace;
+}
+
+li { margin: 8px 0; }
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--muted);
+}
+
+input, select {
+  width: 100%;
+  padding: 12px;
+  background: #101926;
+  color: white;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  padding: 12px 18px;
+  background: var(--gold);
+  color: #141820;
+  border: 0;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover { filter: brightness(1.1); }
+
+.form-row { margin: 14px 0; }
+
+.result {
+  background: #102d28;
+  border: 1px solid #367d68;
+  border-radius: 8px;
+  padding: 15px;
+  margin-top: 15px;
+}
+
+.result strong {
+  color: var(--green);
+  font: 18px Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.note {
+  border-left: 3px solid var(--gold);
+  padding: 12px 15px;
+  background: var(--panel2);
+  border-radius: 5px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+  padding: 12px;
+  overflow-wrap: anywhere;
+}
+
+th { color: var(--gold); }
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+@media (max-width: 600px) {
+  th, td { padding: 8px; font-size: 13px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+  <h1>ASSET & ENCOUNTER ID GUIDE</h1>
+  <p>How the game engine identifies, connects, and automatically loads content</p>
+</header>
+
+<main>
+
+<section class="card">
+  <h2>1. What Is an ID?</h2>
+
+  <p>
+    Every important piece of game content gets a permanent,
+    unique identification string.
+  </p>
+
+  <p>
+    The engine uses this ID to find the correct record,
+    connect related information, and determine what appears
+    during gameplay.
+  </p>
+
+  <div class="note">
+    <strong>Important:</strong> The ID is not the filename.
+    The filename tells the loader where to find a record.
+    The ID identifies the record after it has been loaded.
+  </div>
+</section>
+
+<section class="card">
+  <h2>2. Our ID Naming Rules</h2>
+
+  <ul>
+    <li>Use lowercase letters and numbers.</li>
+    <li>Use hyphens between words.</li>
+    <li>Never use spaces in IDs.</li>
+    <li>Never reuse an ID for a different object.</li>
+    <li>Keep IDs permanent even if the display name changes.</li>
+    <li>Use a different prefix for each content type.</li>
+    <li>Check for duplicate IDs before publishing.</li>
+  </ul>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Type</th>
+        <th>Prefix</th>
+        <th>Example</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Background</td><td>bg</td><td>bg-beltline-bridge-01</td></tr>
+      <tr><td>Character</td><td>char</td><td>char-pat</td></tr>
+      <tr><td>Character image</td><td>sprite</td><td>sprite-clay-dance-01</td></tr>
+      <tr><td>Encounter</td><td>enc</td><td>enc-pocket-hug-01</td></tr>
+      <tr><td>Location</td><td>loc</td><td>loc-beltline-bridge</td></tr>
+      <tr><td>Scene</td><td>scene</td><td>scene-ch03-pocket-hug</td></tr>
+      <tr><td>Item</td><td>item</td><td>item-pocket-hug</td></tr>
+      <tr><td>Move</td><td>move</td><td>move-cross-step</td></tr>
+      <tr><td>Dialogue</td><td>dlg</td><td>dlg-big-arrival-01</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section class="card">
+  <h2>3. How to Register a Background</h2>
+
+  <p>
+    First, place the photograph in the backgrounds folder.
+    Then give it a permanent ID in the asset registry.
+  </p>
+
+  <h3>Image location</h3>
+
+  <pre>assets/backgrounds/beltline/bridge-01.webp</pre>
+
+  <h3>Record in data/assets.json</h3>
+
+  <pre>{
+  "assets": [
+    {
+      "id": "bg-beltline-bridge-01",
+      "type": "background",
+      "path": "assets/backgrounds/beltline/bridge-01.webp",
+      "location_id": "loc-beltline-bridge",
+      "time_of_day": "day",
+      "weather": "clear",
+      "animation": "slow-pan",
+      "status": "ready"
+    }
+  ]
+}</pre>
+
+  <p>
+    Now any scene that references
+    <code>bg-beltline-bridge-01</code>
+    can display that photograph.
+  </p>
+</section>
+
+<section class="card">
+  <h2>4. How to Register a Character Image</h2>
+
+  <p>
+    A character can have multiple transparent images.
+    Each pose gets its own asset ID, while all poses reference
+    the same character ID.
+  </p>
+
+  <pre>{
+  "id": "sprite-clay-dance-01",
+  "type": "character_sprite",
+  "character_id": "char-clay",
+  "pose": "dance-step-01",
+  "path": "assets/characters/clay/dance-step-01.webp",
+  "transparent": true,
+  "anchor": "bottom-center",
+  "scale": 1
+}</pre>
+
+  <p>
+    The renderer can switch between poses without changing
+    Clay's character profile.
+  </p>
+
+  <div class="note">
+    For Pat, the same system can store separate poses for
+    inline skating, stopping, and leaving Pocket Hugs.
+  </div>
+</section>
+
+<section class="card">
+  <h2>5. How to Register an Encounter</h2>
+
+  <p>
+    Encounters use IDs to reference locations, characters,
+    backgrounds, items, and gameplay effects.
+  </p>
+
+  <h3>File: data/encounters/pocket-hug-01.json</h3>
+
+  <pre>{
+  "id": "enc-pocket-hug-01",
+  "title": "A Pocket Hug",
+  "type": "item_discovery",
+  "location_tags": ["beltline", "trail"],
+  "chapter_range": [2, 5],
+  "related_character_ids": ["char-pat"],
+  "background_id": "bg-beltline-bridge-01",
+  "conditions": {
+    "not_completed": true,
+    "memory_below": 60
+  },
+  "choices": [
+    {
+      "id": "collect",
+      "label": "Pick up the Pocket Hug",
+      "effects": [
+        {
+          "type": "add_item",
+          "item_id": "item-pocket-hug",
+          "quantity": 1
+        },
+        {
+          "type": "advance_time",
+          "minutes": 1
+        }
+      ]
+    }
+  ],
+  "repeatable": false,
+  "status": "proposed"
+}</pre>
+
+  <p>
+    This is an example of a proposed encounter.
+    The engine must support these conditions and effect types
+    before the record becomes playable.
+  </p>
+</section>
+
+<section class="card">
+  <h2>6. How the Files Connect</h2>
+
+  <pre>
+LOCATION
+loc-beltline-bridge
+       |
+       +---- BACKGROUND
+       |     bg-beltline-bridge-01
+       |
+       +---- SCENE
+       |     scene-ch03-pocket-hug
+       |
+       +---- ENCOUNTER
+             enc-pocket-hug-01
+                    |
+                    +---- CHARACTER
+                    |     char-pat
+                    |
+                    +---- ITEM
+                          item-pocket-hug
+  </pre>
+
+  <p>
+    Each record references another record by its ID.
+    The registry and loader resolve those relationships.
+  </p>
+</section>
+
+<section class="card">
+  <h2>7. How the Registry Finds Files</h2>
+
+  <p>
+    A central registry lists the JSON files the game should load.
+  </p>
+
+  <h3>File: data/registry.json</h3>
+
+  <pre>{
+  "version": 1,
+  "characters": [
+    "characters/clay.json",
+    "characters/big.json",
+    "characters/pat.json"
+  ],
+  "encounters": [
+    "encounters/pocket-hug-01.json"
+  ],
+  "locations": [
+    "locations/beltline-bridge.json"
+  ],
+  "moves": [],
+  "items": [
+    "items/pocket-hug.json"
+  ],
+  "assets": "assets.json"
+}</pre>
+
+  <p>
+    Paths in this registry are relative to the
+    <code>data/</code> folder.
+  </p>
+
+  <div class="note">
+    Adding a new JSON file does not automatically register it.
+    Our future registry builder can scan the folders and update
+    this manifest, or the admin editor can register it when saved.
+  </div>
+</section>
+
+<section class="card">
+  <h2>8. How the Engine Selects Content</h2>
+
+  <ol>
+    <li>Load <code>data/registry.json</code>.</li>
+    <li>Load and validate all registered JSON records.</li>
+    <li>Build lookup tables using permanent IDs.</li>
+    <li>Identify the player's current location and chapter.</li>
+    <li>Find matching backgrounds and eligible encounters.</li>
+    <li>Apply story conditions and encounter priority.</li>
+    <li>Display the selected background and characters.</li>
+    <li>Process the player's choice through the rules engine.</li>
+    <li>Save completed encounter IDs to prevent unwanted repeats.</li>
+  </ol>
+
+  <p>
+    The game engine handles the logic. JSON supplies the content.
+    New content using existing rule types should not require
+    changes to the core gameplay files.
+  </p>
+</section>
+
+<section class="card">
+  <h2>9. Generate an ID</h2>
+
+  <p>
+    Use this tool to create IDs that follow our naming convention.
+    It creates a suggested ID only. It does not save files or
+    check the actual game registry.
+  </p>
+
+  <div class="form-row">
+    <label for="idType">Content type</label>
+    <select id="idType">
+      <option value="bg">Background</option>
+      <option value="char">Character</option>
+      <option value="sprite">Character Image</option>
+      <option value="enc">Encounter</option>
+      <option value="loc">Location</option>
+      <option value="scene">Scene</option>
+      <option value="item">Item</option>
+      <option value="move">Dance Move</option>
+      <option value="dlg">Dialogue</option>
+    </select>
+  </div>
+
+  <div class="form-row">
+    <label for="idName">Name or description</label>
+    <input
+      id="idName"
+      type="text"
+      placeholder="Example: Pocket Hug Discovery"
+    >
+  </div>
+
+  <div class="form-row">
+    <label for="idNumber">Optional variant number</label>
+    <input
+      id="idNumber"
+      type="number"
+      min="1"
+      max="9999"
+      placeholder="Example: 1"
+    >
+  </div>
+
+  <button id="generateBtn">GENERATE ID</button>
+
+  <div class="result">
+    <p>Generated ID</p>
+    <strong id="generatedId">Waiting for input...</strong>
+    <p>
+      <button id="copyBtn" type="button">Copy ID</button>
+    </p>
+  </div>
+</section>
+
+<section class="card">
+  <h2>10. Rules We Must Never Break</h2>
+
+  <ul>
+    <li>Never give two different records the same ID.</li>
+    <li>Never rename an ID without updating all references.</li>
+    <li>Never rely only on the photograph's filename to identify it.</li>
+    <li>Never use a character's display name as its permanent identity.</li>
+    <li>Never delete an item still referenced by an encounter.</li>
+    <li>Never allow broken references into a published build.</li>
+    <li>Never silently change confirmed character information.</li>
+  </ul>
+</section>
+
+<section class="card">
+  <h2>11. Required Game Files</h2>
+
+  <pre>public/video-game/
+├── index.html
+├── js/
+│   ├── index.js
+│   ├── game.js
+│   ├── data-loader.js
+│   ├── registry.js
+│   ├── scene-engine.js
+│   ├── encounter-engine.js
+│   ├── rules-engine.js
+│   └── renderer.js
+├── data/
+│   ├── registry.json
+│   ├── assets.json
+│   ├── characters/
+│   ├── encounters/
+│   ├── scenes/
+│   ├── locations/
+│   ├── moves/
+│   └── items/
+├── assets/
+│   ├── backgrounds/
+│   ├── characters/
+│   ├── props/
+│   └── overlays/
+└── guides/
+    └── asset-id-guide.html</pre>
+
+  <p>
+    The registry must be loaded before the engine tries to
+    resolve characters, encounters, or images.
+  </p>
+</section>
+
+</main>
+
+<footer>
+  BOARDWALK TRAIL | GAME DATA IDENTIFICATION SYSTEM
+</footer>
+
+<script>
+"use strict";
+
+const typeInput = document.getElementById("idType");
+const nameInput = document.getElementById("idName");
+const numberInput = document.getElementById("idNumber");
+const output = document.getElementById("generatedId");
+
+function makeSlug(value) {
+  return value
+    .toLowerCase()
+    .trim()
+    .normalize("NFKD")
+    .replace(/[\\u0300-\\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+function generateId() {
+  const type = typeInput.value;
+  const name = makeSlug(nameInput.value);
+  const number = numberInput.value.trim();
+
+  if (!name) {
+    output.textContent = "Enter a name first.";
+    return;
+  }
+
+  let id = type + "-" + name;
+
+  if (number) {
+    const value = Number(number);
+
+    if (!Number.isInteger(value) || value < 1 || value > 9999) {
+      output.textContent = "Variant must be between 1 and 9999.";
+      return;
+    }
+
+    id += "-" + String(value).padStart(2, "0");
+  }
+
+  output.textContent = id;
+}
+
+document.getElementById("generateBtn")
+  .addEventListener("click", generateId);
+
+document.getElementById("copyBtn")
+  .addEventListener("click", async () => {
+    const value = output.textContent;
+
+    if (!/^(bg|char|sprite|enc|loc|scene|item|move|dlg)-[a-z0-9-]+$/.test(value)) {
+      return;
+    }
+
+    try {
+      await navigator.clipboard.writeText(value);
+      alert("ID copied: " + value);
+    } catch {
+      alert("Select and copy the ID manually.");
+    }
+  });
+</script>
+
+</body>
+</html>
