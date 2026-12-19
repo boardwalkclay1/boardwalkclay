@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Dialogue Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b101a;color:#f3f5fa;font:16px/1.6 Arial,sans-serif}
+header{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#3d3456,#101521)}
+h1{font-size:clamp(32px,6vw,58px);margin:8px 0}
+h2{color:#f5c45d}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.card{background:#1b2839;border:1px solid #3a4b61;border-radius:12px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.tag{color:#f5c45d;font-size:12px;font-weight:bold;letter-spacing:2px}
+li{margin:8px 0}
+small{color:#b5c2d0}
+code{color:#a9d8ef}
+.line{background:#26384d;border-left:3px solid #f5c45d;padding:14px;margin:10px 0;border-radius:5px}
+.choice{background:#223b38;border-left:3px solid #65d8a6;padding:12px;margin:10px 0;border-radius:5px}
+footer{text-align:center;color:#9caabc;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+<h1>DIALOGUE & MYSTERY GUIDE</h1>
+<p>Character voices, conversations, clues, secrets and branching dialogue</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>The Dialogue System</h2>
+<p>Every important character should have a recognizable way of speaking, based on their personality, relationships, motivations, and knowledge of the story.</p>
+<p>Dialogue must respond to the player's actions. Characters should not reveal information they do not yet know or repeat conversations that have already been resolved.</p>
+</section>
+
+<section>
+<h2>Dialogue Categories</h2>
+<div class="grid">
+
+<div class="card">
+<div class="tag">STORY</div>
+<h3>Main Plot Dialogue</h3>
+<p>Conversations that advance the poisoning mystery and the journey toward Big.</p>
+</div>
+
+<div class="card">
+<div class="tag">COMMUNITY</div>
+<h3>Social Dialogue</h3>
+<p>Interactions with skaters, bikers, friends, and people who recognize Clay.</p>
+</div>
+
+<div class="card">
+<div class="tag">INVESTIGATION</div>
+<h3>Suspect Dialogue</h3>
+<p>Questions, explanations, contradictions, and clues that help uncover the truth.</p>
+</div>
+
+<div class="card">
+<div class="tag">SURVIVAL</div>
+<h3>Condition-Based Dialogue</h3>
+<p>Characters react differently depending on Clay's health, memory, equipment, and time remaining.</p>
+</div>
+
+<div class="card">
+<div class="tag">SPECIAL</div>
+<h3>Character Memories</h3>
+<p>Important memories and personal connections that emerge throughout the story.</p>
+</div>
+
+<div class="card">
+<div class="tag">CHOICES</div>
+<h3>Branching Conversations</h3>
+<p>Player responses affect trust, information, rewards, and future interactions.</p>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>Example: Calling Big</h2>
+
+<div class="line">
+<strong>CLAY</strong>
+<p>"Big, something's wrong. I need to get to you."</p>
+</div>
+
+<div class="line">
+<strong>BIG</strong>
+<p>"Clay? Slow down. Tell me what's happening."</p>
+</div>
+
+<div class="choice">
+<strong>Option A:</strong> Explain the symptoms and ask for help.
+</div>
+
+<div class="choice">
+<strong>Option B:</strong> Ask whether Big knows anything about the poisoning.
+</div>
+
+<div class="choice">
+<strong>Option C:</strong> Ask about the fastest way to his shop.
+</div>
+
+<small>Illustrative fictional dialogue. Not established character dialogue.</small>
+</section>
+
+<section class="card">
+<h2>Character Voice Requirements</h2>
+<ul>
+<li>Preferred vocabulary and speaking style.</li>
+<li>Personality and sense of humor.</li>
+<li>Relationship with Clay.</li>
+<li>Motivations and fears.</li>
+<li>Knowledge at each stage of the story.</li>
+<li>Secrets the character is protecting.</li>
+<li>How the character reacts to player choices.</li>
+<li>Topics the character should never discuss.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Mystery Clue System</h2>
+<ul>
+<li>Every important clue gets a permanent ID.</li>
+<li>Clues record where and how they were discovered.</li>
+<li>Some dialogue options require specific clues.</li>
+<li>Characters may provide incomplete or conflicting information.</li>
+<li>Evidence should affect which accusations become available.</li>
+<li>The game must distinguish what Clay knows from what the player suspects.</li>
+<li>Endings depend on the evidence collected and decisions made.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>AI-Assisted Dialogue</h2>
+<p>AI may eventually suggest conversations based on character profiles, story context, and known clues.</p>
+<ul>
+<li>Generated dialogue begins with a proposed status.</li>
+<li>Confirmed facts must remain unchanged.</li>
+<li>Character knowledge and story timing must be respected.</li>
+<li>New secrets or plot twists require approval.</li>
+<li>Pat's tribute must remain respectful and grounded in the information Clay provides.</li>
+<li>Only approved dialogue becomes part of the playable story.</li>
+</ul>
+<p><small>AI dialogue generation would require a separately configured model connection. JSON alone cannot generate new dialogue.</small></p>
+</section>
+
+<section class="card">
+<h2>Required Dialogue Information</h2>
+<ul>
+<li>Dialogue ID.</li>
+<li>Speaker character ID.</li>
+<li>Text.</li>
+<li>Scene or encounter ID.</li>
+<li>Conditions required to display the line.</li>
+<li>Available responses.</li>
+<li>Consequences of responses.</li>
+<li>Story flags and clues revealed
