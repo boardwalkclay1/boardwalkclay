@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Game Engine Guide</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b101a;
+  color: #f3f5fa;
+  font: 16px/1.6 Arial, sans-serif;
+}
+header {
+  padding: 45px 20px;
+  text-align: center;
+  background: linear-gradient(135deg, #293e57, #101521);
+}
+h1 { font-size: clamp(32px, 6vw, 58px); margin: 8px 0; }
+h2 { color: #f5c45d; }
+main { max-width: 1100px; margin: auto; padding: 25px 18px; }
+.card {
+  background: #1b2839;
+  border: 1px solid #3a4b61;
+  border-radius: 12px;
+  padding: 20px;
+  margin: 15px 0;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 12px;
+}
+.module {
+  background: #26384d;
+  border-left: 3px solid #f5c45d;
+  padding: 14px;
+  border-radius: 6px;
+}
+.module strong { color: #f5c45d; }
+li { margin: 8px 0; }
+code { color: #a9d8ef; }
+pre {
+  background: #101926;
+  color: #cfe2f4;
+  padding: 18px;
+  border-radius: 9px;
+  overflow-x: auto;
+  font: 13px/1.7 Consolas, monospace;
+}
+small { color: #b5c2d0; }
+footer { text-align: center; padding: 25px; color: #9caabc; }
+</style>
+</head>
+<body>
+
+<header>
+<p>BOARDWALK TRAIL DEVELOPMENT</p>
+<h1>GAME ENGINE GUIDE</h1>
+<p>JavaScript architecture, JSON connections, progression and saves</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>The One-Page Game Architecture</h2>
+<p>Players open one HTML page, <code>index.html</code>. JavaScript changes the displayed scenes, dialogue, characters, backgrounds, inventory, and game controls without navigating to another HTML page.</p>
+<p>The game engine controls progression. JSON files supply the content.</p>
+</section>
+
+<section class="card">
+<h2>How Everything Connects</h2>
+<pre>index.html
+    |
+    v
+js/index.js
+    |
+    v
+js/game.js
+    |
+    +-- js/data-loader.js --> data/*.json
+    |
+    +-- js/scenes.js
+    +-- js/dialogue.js
+    +-- js/characters.js
+    +-- js/moves.js
+    +-- js/stats.js
+    +-- js/equipment.js
+    +-- js/inventory.js
+    +-- js/encounters.js
+    +-- js/assets.js
+    +-- js/animations.js
+    +-- js/saves.js</pre>
+</section>
+
+<section>
+<h2>JavaScript Module Responsibilities</h2>
+<div class="grid">
+
+<div class="module">
+<strong>index.js</strong>
+<p>Title screen, New Game, Continue, and opening the game interface.</p>
+</div>
+
+<div class="module">
+<strong>game.js</strong>
+<p>Main controller. Owns the current game state and coordinates all systems.</p>
+</div>
+
+<div class="module">
+<strong>data-loader.js</strong>
+<p>Loads JSON files, caches data, and reports missing or invalid resources.</p>
+</div>
+
+<div class="module">
+<strong>scenes.js</strong>
+<p>Loads scenes, determines available choices, and handles scene transitions.</p>
+</div>
+
+<div class="module">
+<strong>dialogue.js</strong>
+<p>Displays dialogue and evaluates conversation conditions.</p>
+</div>
+
+<div class="module">
+<strong>characters.js</strong>
+<p>Resolves character profiles, relationships, and available character poses.</p>
+</div>
+
+<div class="module">
+<strong>moves.js</strong>
+<p>Runs longboard dance-memory challenges and returns their results.</p>
+</div>
+
+<div class="module">
+<strong>stats.js</strong>
+<p>Calculates health, poison, adrenaline, stamina, memory, and balance changes.</p>
+</div>
+
+<div class="module">
+<strong>equipment.js</strong>
+<p>Tracks longboard parts, condition, repairs, and equipment modifiers.</p>
+</div>
+
+<div class="module">
+<strong>inventory.js</strong>
+<p>Handles collecting, using, stacking, and removing items.</p>
+</div>
+
+<div class="module">
+<strong>encounters.js</strong>
+<p>Determines encounter availability and processes player choices.</p>
+</div>
+
+<div class="module">
+<strong>assets.js</strong>
+<p>Resolves image IDs into asset paths and display information.</p>
+</div>
+
+<div class="module">
+<strong>animations.js</strong>
+<p>Applies scene transitions, character movement, and layered image effects.</p>
+</div>
+
+<div class="module">
+<strong>saves.js</strong>
+<p>Saves and restores game state.</p>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>JavaScript to JSON Connections</h2>
+<ul>
+<li><code>game.js</code> reads <code>data/game.json</code> through the data loader.</li>
+<li><code>scenes.js</code> uses <code>data/scenes/*.json</code>.</li>
+<li><code>dialogue.js</code> uses <code>data/dialogue/*.json</code>.</li>
+<li><code>characters.js</code> uses <code>data/characters/*.json</code>.</li>
+<li><code>moves.js</code> uses <code>data/moves/*.json</code>.</li>
+<li><code>stats.js</code> uses <code>data/rules/*.json</code>.</li>
+<li><code>equipment.js</code> uses <code>data/equipment/*.json</code>.</li>
+<li><code>inventory.js</code> uses <code>data/items/*.json</code>.</li>
+<li><code>encounters.js</code> uses <code>data/encounters/*.json</code>.</li>
+<li><code>assets.js</code> uses <code>data/assets.json</code>.</li>
+<li><code>saves.js</code> stores player state, not source game definitions.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Game State</h2>
+<p>The engine needs to track the player's current condition and everything that has happened.</p>
+<pre>{
+  "version": 1,
+  "chapter": 1,
+  "scene_id": "opening",
+  "time_remaining": null,
+  "stats": {
+    "health": 100,
+    "poison": 20,
+    "adrenaline": 35,
+    "memory": 75,
+    "stamina": 100,
+    "balance": 100
+  },
+  "inventory": [],
+  "equipment": {},
+  "clues": [],
+  "flags": {},
+  "completed_encounters": []
+}</pre>
+<small>Illustrative game state. Starting stats and deadline are not finalized.</small>
+</section>
+
+<section class="card">
+<h2>Example: Collecting a Pocket Hug</h2>
+<ol>
+<li><code>scenes.js</code> loads the encounter.</li>
+<li><code>encounters.js</code> checks whether the Pocket Hug is available.</li>
+<li>The player selects Collect.</li>
+<li><code>inventory.js</code> calculates the inventory change.</li>
+<li><code>stats.js</code> applies any approved effect when the item is used.</li>
+<li><code>animations.js</code> displays the collection effect.</li>
+<li><code>game.js</code> commits the new state.</li>
+<li><code>saves.js</code> records the progress.</li>
+</ol>
+</section>
+
+<section class="card">
+<h2>Save System Requirements</h2>
+<ul>
+<li>Save current chapter and scene.</li>
+<li>Save player stats and remaining time.</li>
+<li>Save inventory and equipped parts.</li>
+<li>Save board condition.</li>
+<li>Save collected clues.</li>
+<li>Save relationship and story flags.</li>
+<li>Save completed encounters.</li>
+<li>Include a save-data version for future updates.</li>
+<li>Validate saved data before loading.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Important Engine Rules</h2>
+<ul>
+<li><code>game.js</code> is the only owner of mutable game state.</li>
+<li>Feature modules return results rather than independently changing the state.</li>
+<li>All records use permanent IDs.</li>
+<li>JSON is the source of truth for story content and balancing values.</li>
+<li>Missing data must produce a useful error instead of silently failing.</li>
+<li>Scene transitions must not reload the HTML page.</li>
+<li>Save and load must preserve the consequences of earlier decisions.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required HTML Entry Point</h2>
+<pre>&lt;script type="module" src="./js/index.js"&gt;&lt;/script&gt;</pre>
+<p>The entry module imports the main controller, and the controller imports the feature modules it needs.</p>
+</section>
+
+</main>
+<footer>BOARDWALK TRAIL | GAME ENGINE REFERENCE</footer>
+</body>
+</html>
