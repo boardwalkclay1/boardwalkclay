@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Locations Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b101a;color:#f3f5fa;font:16px/1.6 Arial,sans-serif}
+header{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#244b46,#101521)}
+h1{font-size:clamp(32px,6vw,58px);margin:8px 0}
+h2{color:#f5c45d}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.card{background:#1b2839;border:1px solid #3a4b61;border-radius:12px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.tag{color:#f5c45d;font-size:12px;font-weight:bold;letter-spacing:2px}
+li{margin:8px 0}
+small{color:#b5c2d0}
+code{color:#a9d8ef}
+.route{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:20px 0}
+.stop{background:#293e52;border:1px solid #60758b;border-radius:9px;padding:12px}
+.arrow{color:#f5c45d;font-size:23px}
+footer{text-align:center;color:#9caabc;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+<h1>LOCATIONS & ROUTE GUIDE</h1>
+<p>Checkpoints, paths, shortcuts, scenery and travel progression</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>The Game World</h2>
+<p>The Atlanta BeltLine is the setting for Boardwalk Trail. Clay must travel from his starting location to Big's shop before the deadline.</p>
+<p>The route should feel like a real journey, with distinct scenery, community encounters, choices, and challenges.</p>
+<p>We still need to establish the exact starting location, destination, and route before assigning real distances or travel times.</p>
+</section>
+
+<section class="card">
+<h2>Basic Route Structure</h2>
+<div class="route">
+<div class="stop">Clay's Home</div>
+<div class="arrow">→</div>
+<div class="stop">Early Trail</div>
+<div class="arrow">→</div>
+<div class="stop">Community Checkpoints</div>
+<div class="arrow">→</div>
+<div class="stop">Final Stretch</div>
+<div class="arrow">→</div>
+<div class="stop">Big's Shop</div>
+</div>
+<small>Conceptual progression, not a verified geographical route.</small>
+</section>
+
+<section>
+<h2>Location Types</h2>
+<div class="grid">
+
+<div class="card">
+<div class="tag">MAIN ROUTE</div>
+<h3>Trail Sections</h3>
+<p>Connected stretches of the BeltLine with different scenery, surfaces, and encounters.</p>
+</div>
+
+<div class="card">
+<div class="tag">PROGRESSION</div>
+<h3>Checkpoints</h3>
+<p>Mark major story milestones and provide places to save or review progress.</p>
+</div>
+
+<div class="card">
+<div class="tag">OPTIONAL</div>
+<h3>Side Routes</h3>
+<p>Allow the player to investigate clues, meet characters, or find supplies.</p>
+</div>
+
+<div class="card">
+<div class="tag">COMMUNITY</div>
+<h3>Skate Locations</h3>
+<p>Places where Clay encounters skaters, bikers, friends, and other community members.</p>
+</div>
+
+<div class="card">
+<div class="tag">RECOVERY</div>
+<h3>Rest & Repair Stops</h3>
+<p>Locations for recovering stamina, adjusting equipment, or finding supplies.</p>
+</div>
+
+<div class="card">
+<div class="tag">DESTINATION</div>
+<h3>Big's Shop</h3>
+<p>The final destination where the mystery and survival story reach their climax.</p>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>Route Choices</h2>
+<ul>
+<li>Shorter routes may introduce more risk.</li>
+<li>Longer routes may provide more supplies or information.</li>
+<li>Some routes require specific equipment or stats.</li>
+<li>Character relationships may unlock shortcuts.</li>
+<li>Story events may temporarily block routes.</li>
+<li>Every route choice should affect time or gameplay.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Location Information</h2>
+<ul>
+<li>Permanent location ID.</li>
+<li>Location name and description.</li>
+<li>Chapter or region.</li>
+<li>Connected location IDs.</li>
+<li>Travel time and difficulty.</li>
+<li>Background image IDs.</li>
+<li>Available encounters.</li>
+<li>Characters who may appear.</li>
+<li>Rest, repair, or supply availability.</li>
+<li>Unlock requirements.</li>
+<li>Checkpoint and save behavior.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Visual Requirements</h2>
+<ul>
+<li>Wide still-photo backgrounds for major locations.</li>
+<li>Foreground overlays for depth.</li>
+<li>Optional weather and lighting variations.</li>
+<li>Consistent camera framing.</li>
+<li>Transparent character cutouts positioned within scenes.</li>
+<li>Location-specific animation settings.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Files</h2>
+<ul>
+<li><code>data/route.json</code></li>
+<li><code>data/locations/index.json</code></li>
+<li><code>data/locations/*.json</code></li>
+<li><code>data/assets.json</code></li>
+<li><code>js/scenes.js</code></li>
+<li><code>js/assets.js</code></li>
+<li><code>assets/backgrounds/</code></li>
+</ul>
+</section>
+
+</main>
+<footer>BOARDWALK TRAIL | LOCATIONS & ROUTE REFERENCE</footer>
+</body>
+</html>
