@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Encounters Guide</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0b101a;color:#f3f5fa;font:16px/1.6 Arial,sans-serif}
+header{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#354356,#101521)}
+h1{font-size:clamp(32px,6vw,58px);margin:8px 0}
+h2{color:#f5c45d}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.card{background:#1b2839;border:1px solid #3a4b61;border-radius:12px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.tag{color:#f5c45d;font-size:12px;font-weight:bold;letter-spacing:2px}
+li{margin:8px 0}
+small{color:#b5c2d0}
+code{color:#a9d8ef}
+.choice{background:#26384d;border-left:3px solid #f5c45d;padding:13px;margin:10px 0;border-radius:5px}
+footer{text-align:center;color:#9caabc;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+<h1>ENCOUNTERS & CHOICES</h1>
+<p>Events, decisions, consequences and story progression</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>Encounter System</h2>
+<p>Encounters are the events that make the journey unpredictable. They can involve other skaters, bikers, suspects, damaged equipment, route obstacles, helpful strangers, and mystery clues.</p>
+<p>Each encounter should change something meaningful: time, resources, knowledge, relationships, equipment, or the available story path.</p>
+<p><strong>Production target:</strong> 60–80 encounters across eight proposed chapters.</p>
+</section>
+
+<section>
+<h2>Encounter Categories</h2>
+<div class="grid">
+
+<div class="card">
+<div class="tag">SOCIAL</div>
+<h3>Community Encounters</h3>
+<p>Meet skaters, bikers, friends, and people who recognize Clay from his videos.</p>
+</div>
+
+<div class="card">
+<div class="tag">MYSTERY</div>
+<h3>Investigation Encounters</h3>
+<p>Find clues, question suspects, recover memories, and uncover contradictions.</p>
+</div>
+
+<div class="card">
+<div class="tag">SURVIVAL</div>
+<h3>Physical Challenges</h3>
+<p>Deal with fatigue, equipment wear, difficult trail sections, and time pressure.</p>
+</div>
+
+<div class="card">
+<div class="tag">EQUIPMENT</div>
+<h3>Repair Encounters</h3>
+<p>Find tools, replacement parts, or people who can help repair the longboard.</p>
+</div>
+
+<div class="card">
+<div class="tag">SPECIAL</div>
+<h3>Pat's Trail Preparations</h3>
+<p>Discover Pocket Hugs and other helpful things Pat has left ahead of Clay.</p>
+</div>
+
+<div class="card">
+<div class="tag">STORY</div>
+<h3>Major Plot Events</h3>
+<p>Important discoveries and confrontations that change the direction of the adventure.</p>
+</div>
+
+</div>
+</section>
+
+<section class="card">
+<h2>Example Encounter: A Damaged Trail Section</h2>
+<p>Clay reaches a rough section of the trail. His wheels are already worn, and he is running out of time.</p>
+
+<div class="choice">
+<strong>Choice A: Ride Carefully</strong>
+<p>Lower equipment risk but increased travel time.</p>
+</div>
+
+<div class="choice">
+<strong>Choice B: Attempt a Difficult Dance Sequence</strong>
+<p>Potential fictional adrenaline benefit, but higher risk of board wear and failure.</p>
+</div>
+
+<div class="choice">
+<strong>Choice C: Find Another Route</strong>
+<p>May avoid damage, but could trigger a different encounter.</p>
+</div>
+
+<small>Example only. Actual outcomes and numerical values will be defined in JSON.</small>
+</section>
+
+<section class="card">
+<h2>Encounter Conditions</h2>
+<ul>
+<li>Current chapter and location.</li>
+<li>Time remaining.</li>
+<li>Player health and other stats.</li>
+<li>Board condition.</li>
+<li>Inventory contents.</li>
+<li>Known clues and story flags.</li>
+<li>Relationships and trust.</li>
+<li>Previously completed encounters.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Encounter Consequences</h2>
+<ul>
+<li>Change player stats.</li>
+<li>Give or remove inventory items.</li>
+<li>Damage or repair equipment.</li>
+<li>Reveal a clue.</li>
+<li>Change character trust.</li>
+<li>Unlock or block a route.</li>
+<li>Trigger another scene.</li>
+<li>Advance the game clock.</li>
+<li>Change the possible ending.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Encounter Information</h2>
+<ul>
+<li>Permanent encounter ID.</li>
+<li>Title and description.</li>
+<li>Chapter and location references.</li>
+<li>Background and character image references.</li>
+<li>Trigger conditions.</li>
+<li>Available choices.</li>
+<li>Effects and consequences for each choice.</li>
+<li>Follow-up scenes or encounters.</li>
+<li>Whether the encounter can repeat.</li>
+<li>Completion flag.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Files</h2>
+<ul>
+<li><code>data/encounters/index.json</code></li>
+<li><code>data/encounters/*.json</code></li>
+<li><code>data/scenes/</code></li>
+<li><code>data/dialogue/</code></li>
+<li><code>js/encounters.js</code></li>
+<li><code>js/game.js</code></li>
+</ul>
+</section>
+
+</main>
+<footer>BOARDWALK TRAIL | ENCOUNER SYSTEM REFERENCE</footer>
+</body>
+</html>
