@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | Survival Guide</title>
+<style>
+:root {
+  --bg:#0b101a;
+  --panel:#1b2839;
+  --border:#3a4b61;
+  --text:#f3f5fa;
+  --muted:#b5c2d0;
+  --gold:#f5c45d;
+  --red:#f17c83;
+  --green:#65d8a6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Arial,sans-serif}
+header{padding:45px 20px;text-align:center;background:linear-gradient(135deg,#493043,#111521)}
+h1{font-size:clamp(32px,6vw,58px);margin:8px 0}
+h2{color:var(--gold)}
+main{max-width:1050px;margin:auto;padding:25px 18px}
+.card{background:var(--panel);border:1px solid var(--border);border-radius:12px;padding:20px;margin:15px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:15px}
+.tag{color:var(--gold);font-size:12px;font-weight:bold;letter-spacing:2px}
+.meter{height:12px;background:#344154;border-radius:20px;overflow:hidden;margin:10px 0}
+.fill{height:100%;border-radius:20px}
+.health{background:var(--green);width:85%}
+.poison{background:var(--red);width:35%}
+.adrenaline{background:var(--gold);width:60%}
+.memory{background:#71b5fa;width:70%}
+.stamina{background:#a58cf0;width:80%}
+.balance{background:#66d8d4;width:90%}
+li{margin:8px 0}
+small,.muted{color:var(--muted)}
+code{color:#a9d8ef}
+footer{text-align:center;color:#9caabc;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="tag">BOARDWALK TRAIL DEVELOPMENT</div>
+<h1>SURVIVAL SYSTEM GUIDE</h1>
+<p>Poison, adrenaline, memory, stamina, health, balance and time</p>
+</header>
+
+<main>
+
+<section class="card">
+<h2>The Survival Concept</h2>
+<p>Clay has been poisoned and must reach Big before his condition becomes critical.</p>
+<p>Under the game's fictional rules, longboard dancing temporarily helps Clay resist the effects of the poison. But dancing consumes stamina, requires coordination, and damages the longboard.</p>
+<p>The player must balance survival against equipment wear and the deadline.</p>
+<small>These mechanics are fictional and are not real medical treatment or advice.</small>
+</section>
+
+<section>
+<h2>Player Statistics</h2>
+<div class="grid">
+
+<div class="card">
+<div class="tag">SURVIVAL</div>
+<h3>Health</h3>
+<div class="meter"><div class="fill health"></div></div>
+<p>Represents Clay's overall physical condition. Falls, injuries, and critical events may reduce it.</p>
+</div>
+
+<div class="card">
+<div class="tag">THREAT</div>
+<h3>Poison</h3>
+<div class="meter"><div class="fill poison"></div></div>
+<p>Represents the fictional poisoning's progression. It generally worsens as time passes.</p>
+</div>
+
+<div class="card">
+<div class="tag">TEMPORARY BOOST</div>
+<h3>Adrenaline</h3>
+<div class="meter"><div class="fill adrenaline"></div></div>
+<p>In the game, successful dance moves temporarily increase Clay's ability to continue.</p>
+</div>
+
+<div class="card">
+<div class="tag">MENTAL CONDITION</div>
+<h3>Memory</h3>
+<div class="meter"><div class="fill memory"></div></div>
+<p>Affects the player's ability to help Clay recall dance sequences and important story information.</p>
+</div>
+
+<div class="card">
+<div class="tag">ENERGY</div>
+<h3>Stamina</h3>
+<div class="meter"><div class="fill stamina"></div></div>
+<p>Used during travel, dancing, and demanding encounters. Rest and supplies may restore it.</p>
+</div>
+
+<div class="card">
+<div class="tag">CONTROL</div>
+<h3>Balance</h3>
+<div class="meter"><div class="fill balance"></div></div>
+<p>Affects skating stability and the difficulty of dance challenges.</p>
+</div>
+
+</div>
+<small>Meter values above are illustrative only, not finalized starting stats.</small>
+</section>
+
+<section class="card">
+<h2>How Actions Affect Survival</h2>
+<ul>
+<li><strong>Cruising:</strong> Advances along the trail with relatively low board wear.</li>
+<li><strong>Basic Dancing:</strong> Temporarily improves the fictional survival condition with moderate stamina use.</li>
+<li><strong>Advanced Dancing:</strong> Provides a larger fictional boost but increases difficulty and board wear.</li>
+<li><strong>Resting:</strong> Can restore stamina but costs valuable time.</li>
+<li><strong>Repairs:</strong> Restore equipment condition but consume time and supplies.</li>
+<li><strong>Investigating:</strong> Reveals clues but delays arrival at Big's shop.</li>
+<li><strong>Using Items:</strong> Applies inventory effects, sometimes with time costs.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Deadline System</h2>
+<p>Every important action advances the in-game clock. The player must reach Big before the deadline.</p>
+<ul>
+<li>Travel takes time.</li>
+<li>Conversations may take time.</li>
+<li>Repairs and rest take time.</li>
+<li>Some shortcuts save time but introduce risks.</li>
+<li>Story decisions may change available routes.</li>
+</ul>
+<p><strong>Still undecided:</strong> Exact starting time, deadline, and time costs.</p>
+</section>
+
+<section class="card">
+<h2>Critical Conditions</h2>
+<ul>
+<li>Health reaches a critical threshold.</li>
+<li>Poison reaches its fictional failure threshold.</li>
+<li>Stamina becomes too low for demanding actions.</li>
+<li>Balance becomes unreliable.</li>
+<li>Board condition prevents safe continuation.</li>
+<li>The deadline expires.</li>
+</ul>
+<p>Each condition needs an explicit gameplay consequence defined in JSON.</p>
+</section>
+
+<section class="card">
+<h2>Required JSON Information</h2>
+<ul>
+<li>Stat names, minimums and maximums.</li>
+<li>Starting values.</li>
+<li>Action costs and benefits.</li>
+<li>Poison progression formula.</li>
+<li>Adrenaline duration and effects.</li>
+<li>Recovery rules.</li>
+<li>Critical thresholds.</li>
+<li>Failure and recovery conditions.</li>
+<li>Time costs for all actions.</li>
+</ul>
+</section>
+
+<section class="card">
+<h2>Required Files</h2>
+<ul>
+<li><code>data/rules/survival.json</code></li>
+<li><code>data/rules/time.json</code></li>
+<li><code>data/rules/dancing.json</code></li>
+<li><code>js/stats.js</code></li>
+<li><code>js/game.js</code></li>
+<li><code>js/saves.js</code></li>
+</ul>
+</section>
+
+</main>
+<footer>BOARDWALK TRAIL | SURVIVAL SYSTEM REFERENCE</footer>
+</body>
+</html>
