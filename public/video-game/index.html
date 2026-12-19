@@ -1,1 +1,433 @@
+{`<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boardwalk Trail | The Last Ride</title>
 
+<style>
+:root {
+  --gold: #f6c35b;
+  --white: #f7f5ef;
+  --muted: #b6bac3;
+  --dark: #090d15;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--white);
+  background: var(--dark);
+}
+
+body { overflow-x: hidden; }
+
+.scene {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, #12253d 0%, #372c40 48%, #0b1018 100%);
+  z-index: 0;
+}
+
+.background {
+  position: absolute;
+  inset: -4%;
+  background-image:
+    linear-gradient(90deg, rgba(5,9,16,.45), rgba(5,9,16,.1)),
+    url("./assets/backgrounds/title-beltline.webp");
+  background-size: cover;
+  background-position: center;
+  animation: slowZoom 25s ease-in-out infinite alternate;
+}
+
+.background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(4,7,12,.4),
+    rgba(4,7,12,.2) 40%,
+    rgba(4,7,12,.92)
+  );
+}
+
+.rider {
+  position: absolute;
+  bottom: 0;
+  right: 5%;
+  width: min(47vw, 550px);
+  height: 85%;
+  background: url("./assets/characters/clay/title-pose.webp")
+    bottom center / contain no-repeat;
+  filter: drop-shadow(0 15px 35px rgba(0,0,0,.6));
+  animation: riderFloat 5s ease-in-out infinite;
+  pointer-events: none;
+}
+
+.grain {
+  position: absolute;
+  inset: 0;
+  opacity: .14;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 3px,
+    rgba(255,255,255,.06) 4px
+  );
+  pointer-events: none;
+}
+
+.wrapper {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px clamp(20px, 5vw, 80px);
+}
+
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.brand {
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .22em;
+  color: var(--gold);
+}
+
+.sound-btn {
+  border: 1px solid #ffffff55;
+  background: #101826aa;
+  color: white;
+  padding: 10px 15px;
+  border-radius: 25px;
+  cursor: pointer;
+}
+
+main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: 50px 0;
+}
+
+.content {
+  width: min(100%, 660px);
+  animation: enter 1s ease-out both;
+}
+
+.kicker {
+  color: var(--gold);
+  letter-spacing: .25em;
+  font-weight: bold;
+  font-size: 12px;
+}
+
+h1 {
+  font-size: clamp(64px, 11vw, 155px);
+  line-height: .82;
+  letter-spacing: -.075em;
+  font-weight: 1000;
+  margin: 22px 0 26px;
+  text-shadow: 0 12px 35px #0009;
+}
+
+h1 span {
+  display: block;
+  color: var(--gold);
+}
+
+.subtitle {
+  font-size: clamp(18px, 2.5vw, 27px);
+  font-weight: bold;
+  letter-spacing: .04em;
+  margin-bottom: 25px;
+}
+
+.story {
+  max-width: 460px;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #e0e1e5;
+  text-shadow: 0 2px 8px #000;
+}
+
+.story strong { color: white; }
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 330px;
+  margin-top: 32px;
+}
+
+.btn {
+  border: 1px solid #ffffff55;
+  background: rgba(12,20,32,.75);
+  color: white;
+  padding: 17px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: .15em;
+  cursor: pointer;
+  transition: transform .2s, background .2s, border-color .2s;
+}
+
+.btn:hover:not(:disabled) {
+  transform: translateX(5px);
+  border-color: var(--gold);
+  background: #29364a;
+}
+
+.btn.primary {
+  background: var(--gold);
+  color: #151820;
+  border-color: var(--gold);
+}
+
+.btn:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+footer {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #b9c0cb;
+  font-size: 11px;
+  letter-spacing: .12em;
+  padding-bottom: 10px;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  background: #05070cdd;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  padding: 20px;
+}
+
+.modal.open { display: flex; }
+
+.modal-content {
+  background: #172131;
+  border: 1px solid #536176;
+  border-radius: 15px;
+  padding: 30px;
+  width: min(100%, 540px);
+  max-height: 90vh;
+  overflow: auto;
+}
+
+.modal-content h2 { color: var(--gold); }
+
+.modal-content li {
+  margin-bottom: 12px;
+  line-height: 1.5;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.07); }
+}
+
+@keyframes riderFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes enter {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 700px) {
+  .wrapper { padding: 20px; }
+  main { align-items: flex-start; padding-top: 85px; }
+  .rider {
+    width: 85%;
+    right: -25%;
+    height: 60%;
+    opacity: .38;
+  }
+  h1 { font-size: clamp(68px, 17vw, 110px); }
+  .story { max-width: 360px; }
+  footer { line-height: 1.7; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" aria-hidden="true">
+  <div class="background"></div>
+  <div class="rider"></div>
+  <div class="grain"></div>
+</div>
+
+<div class="wrapper">
+
+  <header class="topbar">
+    <div class="brand">BOARDWALK CLAY PRESENTS</div>
+    <button class="sound-btn" id="soundBtn" type="button" hidden>
+      SOUND OFF
+    </button>
+  </header>
+
+  <main>
+    <div class="content">
+      <div class="kicker">A LONGBOARD SURVIVAL MYSTERY</div>
+
+      <h1>BOARDWALK<span>TRAIL</span></h1>
+
+      <div class="subtitle">THE LAST RIDE</div>
+
+      <p class="story">
+        Someone poisoned you.<br>
+        You don't know who. You don't know why.<br><br>
+
+        Your car is blocked by an emergency.
+        Your body is failing, and time is running out.<br><br>
+
+        <strong>One longboard. One trail. One chance to reach Big.</strong><br><br>
+
+        Remember your moves. Protect your board.
+        Follow the Pocket Hugs. Uncover the truth.
+      </p>
+
+      <div class="actions">
+        <button class="btn primary" id="newGameBtn">
+          NEW GAME
+        </button>
+
+        <button class="btn" id="continueBtn" disabled>
+          CONTINUE
+        </button>
+
+        <button class="btn" id="howBtn">
+          HOW TO PLAY
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <span>AN ORIGINAL BOARDWALK CLAY ADVENTURE</span>
+    <span>EVERY MOVE COUNTS.</span>
+  </footer>
+</div>
+
+<div class="modal" id="howModal" role="dialog"
+     aria-modal="true" aria-labelledby="howTitle">
+  <div class="modal-content">
+    <h2 id="howTitle">HOW TO PLAY</h2>
+    <ol>
+      <li>Travel across the BeltLine to reach Big before your time runs out.</li>
+      <li>Help Clay remember and perform real longboard dance moves.</li>
+      <li>Manage health, fictional poison effects, stamina, memory, and board condition.</li>
+      <li>Make decisions during encounters and investigate who poisoned Clay.</li>
+      <li>Collect Pocket Hugs left along the trail by Pat.</li>
+      <li>Repair equipment, discover clues, and influence the ending.</li>
+    </ol>
+    <p>The poison and adrenaline systems are fictional game mechanics.</p>
+    <button class="btn primary" id="closeHowBtn">BACK TO MENU</button>
+  </div>
+</div>
+
+<script>
+"use strict";
+
+const GAME_URL = "./game.html";
+const SAVE_KEY = "boardwalk-trail-save-v1";
+
+const newGameBtn = document.getElementById("newGameBtn");
+const continueBtn = document.getElementById("continueBtn");
+const howBtn = document.getElementById("howBtn");
+const howModal = document.getElementById("howModal");
+const closeHowBtn = document.getElementById("closeHowBtn");
+
+function hasSave() {
+  try {
+    const saved = localStorage.getItem(SAVE_KEY);
+    if (!saved) return false;
+    const data = JSON.parse(saved);
+    return data && typeof data === "object";
+  } catch {
+    return false;
+  }
+}
+
+function updateContinue() {
+  continueBtn.disabled = !hasSave();
+}
+
+newGameBtn.addEventListener("click", () => {
+  if (hasSave()) {
+    const confirmed = confirm(
+      "Start a new game? Your previous saved progress will be replaced."
+    );
+    if (!confirmed) return;
+  }
+
+  sessionStorage.setItem("boardwalk-trail-start-mode", "new");
+  window.location.href = GAME_URL;
+});
+
+continueBtn.addEventListener("click", () => {
+  if (!hasSave()) return;
+  sessionStorage.setItem("boardwalk-trail-start-mode", "continue");
+  window.location.href = GAME_URL;
+});
+
+howBtn.addEventListener("click", () => {
+  howModal.classList.add("open");
+  closeHowBtn.focus();
+});
+
+function closeModal() {
+  howModal.classList.remove("open");
+  howBtn.focus();
+}
+
+closeHowBtn.addEventListener("click", closeModal);
+
+howModal.addEventListener("click", event => {
+  if (event.target === howModal) closeModal();
+});
+
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && howModal.classList.contains("open")) {
+    closeModal();
+  }
+});
+
+updateContinue();
+</script>
+
+</body>
+</html>`}
